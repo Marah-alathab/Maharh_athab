@@ -282,6 +282,84 @@
       background: #18723d;
     }
 
+    /* بطاقة تأكيد الطلب والتواصل */
+    .order-done-card {
+      display: none;
+      background: #eef9f2;
+      border: 2px solid #2d6a4f;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .order-done-card.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .done-title {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 1.15rem;
+    }
+
+    .done-sub {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .contact-link:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .phone-btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .snap-btn {
+      background: #fffc00;
+      color: #111111;
+      border: 1px solid #e6e200;
+    }
+
+    .contact-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .footer-contact {
+      text-align: center;
+      padding: 6px 0 12px;
+    }
+
     /* لوحة الإعدادات */
     .modal-backdrop {
       display: none;
@@ -305,6 +383,8 @@
       padding: 20px;
       display: grid;
       gap: 12px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-actions {
@@ -418,7 +498,7 @@
         </div>
         <div class="summary-row">
           <span>رسوم التوصيل:</span>
-          <span id="summaryDelivery">0 ر.س</span>
+          <span id="summaryDelivery">مجاني</span>
         </div>
         <div class="summary-row summary-total">
           <span>الإجمالي النهائي:</span>
@@ -427,19 +507,42 @@
       </div>
 
       <button type="button" class="submit-btn" onclick="sendWhatsAppOrder()">
-        إرسال الطلب عبر واتساب
+        إتمام وإرسال الطلب عبر واتساب
       </button>
+    </section>
+
+    <!-- يظهر بعد إتمام الطلب مباشرة -->
+    <section class="order-done-card" id="orderDoneCard">
+      <h3 class="done-title">تم تجهيز طلبك بنجاح!</h3>
+      <p class="done-sub">للتواصل السريع أو متابعة طلبك عبر الجوال أو سناب شات:</p>
+      <div class="contact-buttons" id="doneContactButtons"></div>
+    </section>
+
+    <!-- شريط التواصل الدائم أسفل الصفحة -->
+    <section class="card footer-contact">
+      <p class="label" style="margin-bottom: 10px;">تواصل معنا مباشرة</p>
+      <div class="contact-buttons" id="footerContactButtons"></div>
     </section>
   </main>
 
   <!-- نافذة إعدادات المتجر -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h3 style="margin:0; color:var(--primary);">إعدادات المتجر والأسعار</h3>
+      <h3 style="margin:0; color:var(--primary);">إعدادات المتجر والتواصل</h3>
+
+      <div>
+        <label class="label">رقم الجوال للاتصال (مثال: 0500000000)</label>
+        <input type="tel" id="setPhone" placeholder="05xxxxxxxx" />
+      </div>
 
       <div>
         <label class="label">رقم الواتساب (مع مفتاح الدولة بدون +)</label>
         <input type="text" id="setWhatsapp" placeholder="9665xxxxxxxx" />
+      </div>
+
+      <div>
+        <label class="label">اسم مستخدم سناب شات (بدون @)</label>
+        <input type="text" id="setSnapchat" placeholder="username" />
       </div>
 
       <div>
@@ -465,14 +568,17 @@
   </div>
 
   <script>
+    // عدّل هذه القيم الافتراضية قبل رفع الملف لتظهر لجميع العملاء مباشرة
     const defaultConfig = {
+      phone: "0500000000",
       whatsapp: "966500000000",
+      snapchat: "marah_athab",
       priceMedium: 1250,
       priceLarge: 1550,
       delivery: 0
     };
 
-    let config = JSON.parse(localStorage.getItem("marah_athab_config")) || defaultConfig;
+    let config = { ...defaultConfig, ...(JSON.parse(localStorage.getItem("marah_athab_config")) || {}) };
 
     let state = {
       size: "medium",
@@ -480,6 +586,32 @@
       head: "مع الرأس والمقاديم",
       qty: 1
     };
+
+    const phoneIconSVG = `
+      <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+      </svg>`;
+
+    const snapIconSVG = `
+      <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2c-3.1 0-5.4 2.2-5.4 5.2 0 .8.2 1.7.3 2.3-.3.2-.7.2-1 .1-.4-.1-.8.1-.9.5-.1.4.1.8.5 1 .6.2 1.2.5 1.3.9.1.4-.3 1.2-1.4 2.1-.9.8-2 1.3-2.9 1.5-.4.1-.7.5-.6.9.1.4.4.7.8.7.6.1 1.4.2 2 .5.4.2.5.7.7 1.1.2.4.5.6 1 .5.6-.1 1.3-.2 2.1 0 1 .2 2 .9 3.5.9s2.5-.7 3.5-.9c.8-.2 1.5-.1 2.1 0 .5.1.8-.1 1-.5.2-.4.3-.9.7-1.1.6-.3 1.4-.4 2-.5.4 0 .7-.3.8-.7.1-.4-.2-.8-.6-.9-.9-.2-2-.7-2.9-1.5-1.1-.9-1.5-1.7-1.4-2.1.1-.4.7-.7 1.3-.9.4-.2.6-.6.5-1-.1-.4-.5-.6-.9-.5-.3.1-.7.1-1-.1.1-.6.3-1.5.3-2.3C17.4 4.2 15.1 2 12 2z"/>
+      </svg>`;
+
+    function renderContactButtons() {
+      const snapUser = config.snapchat.replace(/^@/, "");
+      const html = `
+        <a class="contact-link phone-btn" href="tel:${config.phone}">
+          ${phoneIconSVG}
+          <span dir="ltr">${config.phone}</span>
+        </a>
+        <a class="contact-link snap-btn" href="https://www.snapchat.com/add/${encodeURIComponent(snapUser)}" target="_blank" rel="noopener">
+          ${snapIconSVG}
+          <span>سناب شات: ${snapUser}</span>
+        </a>
+      `;
+      document.getElementById("doneContactButtons").innerHTML = html;
+      document.getElementById("footerContactButtons").innerHTML = html;
+    }
 
     function renderSizes() {
       const container = document.getElementById("sizesContainer");
@@ -579,12 +711,19 @@
         `• الموقع: ${location}` +
         (notes ? `\n• ملاحظات: ${notes}` : "");
 
+      // إظهار بطاقة تأكيد الطلب مع أيقونة الجوال وسناب شات
+      const doneCard = document.getElementById("orderDoneCard");
+      doneCard.classList.add("show");
+      doneCard.scrollIntoView({ behavior: "smooth", block: "center" });
+
       const url = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank");
     }
 
     function openSettings() {
+      document.getElementById("setPhone").value = config.phone;
       document.getElementById("setWhatsapp").value = config.whatsapp;
+      document.getElementById("setSnapchat").value = config.snapchat;
       document.getElementById("setPriceMedium").value = config.priceMedium;
       document.getElementById("setPriceLarge").value = config.priceLarge;
       document.getElementById("setDelivery").value = config.delivery;
@@ -597,7 +736,9 @@
 
     function saveSettings() {
       config = {
+        phone: document.getElementById("setPhone").value.trim() || defaultConfig.phone,
         whatsapp: document.getElementById("setWhatsapp").value.trim() || defaultConfig.whatsapp,
+        snapchat: document.getElementById("setSnapchat").value.trim() || defaultConfig.snapchat,
         priceMedium: Number(document.getElementById("setPriceMedium").value) || defaultConfig.priceMedium,
         priceLarge: Number(document.getElementById("setPriceLarge").value) || defaultConfig.priceLarge,
         delivery: Number(document.getElementById("setDelivery").value) || 0
@@ -605,9 +746,11 @@
       localStorage.setItem("marah_athab_config", JSON.stringify(config));
       closeSettings();
       renderSizes();
+      renderContactButtons();
     }
 
     renderSizes();
+    renderContactButtons();
   </script>
 </body>
 </html>
