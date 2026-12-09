@@ -447,7 +447,7 @@
     <!-- قسم اختيار الذبيحة -->
     <section class="card">
       <h2 class="card-title">
-        <span>اختر حجم الحري</span>
+        <span>اختر الحري</span>
         <span class="badge">صنف واحد مختار بعناية</span>
       </h2>
 
@@ -506,7 +506,7 @@
       <div class="summary-box" style="margin-top: 16px;">
         <div class="summary-row">
           <span>الصنف المختار:</span>
-          <strong id="summaryItem">هرفي حري وسط × 1</strong>
+          <strong id="summaryItem">حري وسط × 1</strong>
         </div>
         <div class="summary-row">
           <span>التجهيز:</span>
@@ -579,12 +579,12 @@
       </div>
 
       <div>
-        <label class="label">سعر هرفي حري وسط (ر.س)</label>
+        <label class="label">سعر حري وسط (ر.س)</label>
         <input type="number" id="setPriceMedium" min="1" />
       </div>
 
       <div>
-        <label class="label">سعر هرفي حري كبير (ر.س)</label>
+        <label class="label">سعر حري جبل كبير (ر.س)</label>
         <input type="number" id="setPriceLarge" min="1" />
       </div>
 
@@ -625,6 +625,10 @@
       qty: 1
     };
 
+    function getSizeLabel(sizeId) {
+      return sizeId === "medium" ? "حري وسط" : "حري جبل كبير";
+    }
+
     function syncOwnerButtonVisibility() {
       const btn = document.getElementById("ownerSettingsBtn");
       if (window.location.hash === OWNER_HASH_FLAG) {
@@ -634,7 +638,6 @@
 
     window.addEventListener("hashchange", syncOwnerButtonVisibility);
 
-    // ضغطة مطولة على شعار "م" لمدة ثانيتين لإظهار زر صاحب المراح
     let pressTimer = null;
     const logoEl = document.getElementById("ownerLogo");
     function startLogoPress() {
@@ -686,13 +689,13 @@
       const options = [
         {
           id: "medium",
-          name: "هرفي حري وسط",
-          desc: "مناسب للعائلة والمناسبات الخفيفة",
+          name: "حري وسط",
+          desc: "تقطيع ثلاجة أو حسب اختيارك",
           price: config.priceMedium
         },
         {
           id: "large",
-          name: "هرفي حري كبير (جذع)",
+          name: "حري جبل كبير",
           desc: "مناسب للعزايم والولائم الكبيرة",
           price: config.priceLarge
         }
@@ -711,6 +714,12 @@
 
     function selectSize(sizeId) {
       state.size = sizeId;
+      if (sizeId === "medium") {
+        state.cut = "ثلاجة";
+        document.querySelectorAll("#cutsContainer .cut-chip").forEach(b => {
+          b.classList.toggle("active", b.dataset.cut === "ثلاجة");
+        });
+      }
       renderSizes();
     }
 
@@ -740,7 +749,7 @@
 
     function updateSummary() {
       const unitPrice = state.size === "medium" ? Number(config.priceMedium) : Number(config.priceLarge);
-      const sizeLabel = state.size === "medium" ? "هرفي حري وسط" : "هرفي حري كبير";
+      const sizeLabel = getSizeLabel(state.size);
       const delivery = Number(config.delivery) || 0;
       const total = (unitPrice * state.qty) + delivery;
 
@@ -762,7 +771,7 @@
       }
 
       const unitPrice = state.size === "medium" ? Number(config.priceMedium) : Number(config.priceLarge);
-      const sizeLabel = state.size === "medium" ? "هرفي حري وسط" : "هرفي حري كبير";
+      const sizeLabel = getSizeLabel(state.size);
       const delivery = Number(config.delivery) || 0;
       const total = (unitPrice * state.qty) + delivery;
 
