@@ -15,6 +15,10 @@
       --text: #18201c;
       --muted: #55625b;
       --border: #e2ddd2;
+      --header-image: url("3992.jpg");
+      --header-stretch-x: 112%;
+      --header-stretch-y: 122%;
+      --header-pos-y: 26%;
     }
 
     * {
@@ -30,16 +34,49 @@
       line-height: 1.7;
     }
 
-    /* ترويسة فخمة وبسيطة */
+    /* ترويسة بالصورة الممدودة مع طبقة حماية لوضوح النصوص */
     header {
-      background: linear-gradient(150deg, var(--primary), var(--primary-mid));
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
       color: #fff;
-      padding: 26px 18px 24px;
+      padding: 28px 18px 26px;
+      background: linear-gradient(150deg, var(--primary), var(--primary-mid));
       border-bottom: 4px solid var(--gold);
-      box-shadow: 0 4px 16px rgba(20, 54, 40, 0.12);
+      box-shadow: 0 4px 16px rgba(20, 54, 40, 0.14);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--header-image);
+      background-repeat: no-repeat;
+      background-position: center var(--header-pos-y);
+      background-size: var(--header-stretch-x) var(--header-stretch-y);
+      transform: scale(1.04);
+      z-index: 0;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(14, 36, 27, 0.72) 0%,
+        rgba(20, 54, 40, 0.56) 55%,
+        rgba(14, 34, 25, 0.84) 100%
+      );
+      z-index: 1;
     }
 
     .header-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
       max-width: 700px;
       margin: 0 auto;
       display: flex;
@@ -49,51 +86,32 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      border: 2px solid var(--gold);
-      display: grid;
-      place-items: center;
-      font-size: 26px;
-      font-weight: 800;
-      color: #f3d59b;
-      user-select: none;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
     .brand h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 800;
       letter-spacing: -0.2px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
     .brand p {
-      margin: 4px 0 0;
-      font-size: 0.95rem;
-      color: #e8efe9;
+      margin: 5px 0 0;
+      font-size: 0.98rem;
+      color: #f3efe6;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
 
     .settings-btn {
       display: none;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(20, 54, 40, 0.78);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       padding: 9px 15px;
       border-radius: 12px;
       cursor: pointer;
       font-size: 0.9rem;
       font-weight: 600;
+      backdrop-filter: blur(4px);
     }
 
     .settings-btn.visible {
@@ -108,7 +126,6 @@
       gap: 20px;
     }
 
-    /* كرت اتصال سريع للشيبان ومن يفضل المكالمة مباشرة */
     .quick-call-banner {
       background: var(--card);
       border: 1px solid var(--border);
@@ -513,7 +530,6 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="logo" id="ownerLogo" title="اضغط مطولاً لفتح وضع صاحب المراح">م</div>
         <div>
           <h1>مراح الأثب للذبائح</h1>
           <p>حري بلدي فاخر • ذبح وتجهيز على أصوله</p>
@@ -672,6 +688,21 @@
       </div>
 
       <div>
+        <label class="label">اسم أو رابط صورة الترويسة</label>
+        <input type="text" id="setHeaderImage" placeholder="3992.jpg" />
+      </div>
+
+      <div>
+        <label class="label">مقدار المط العرضي للترويسة (%)</label>
+        <input type="number" id="setHeaderStretchX" min="100" max="160" step="1" />
+      </div>
+
+      <div>
+        <label class="label">مقدار المط الطولي للترويسة (%)</label>
+        <input type="number" id="setHeaderStretchY" min="100" max="180" step="1" />
+      </div>
+
+      <div>
         <label class="label">طريقة عرض الأسعار للعملاء</label>
         <select id="setPricingMode">
           <option value="market">حسب سعر اليوم (بدون أرقام ملزمة)</option>
@@ -716,11 +747,15 @@
   <script>
     const OWNER_PASS = "marah-athab-owner";
     const OWNER_HASH_FLAG = "#marah-owner";
+    const DEFAULT_HEADER_IMAGE = "3992.jpg";
 
     const defaultConfig = {
       phone: "0531349582",
       whatsapp: "966531349582",
       snapchat: "wt-2e",
+      headerImage: DEFAULT_HEADER_IMAGE,
+      headerStretchX: 112,
+      headerStretchY: 122,
       pricingMode: "market",
       priceHarfiMedium: "حسب سعر اليوم",
       priceRamMediumFridge: "حسب سعر اليوم",
@@ -769,6 +804,18 @@
       qty: 1
     };
 
+    function applyHeaderStyle() {
+      const img = (config.headerImage || DEFAULT_HEADER_IMAGE).trim();
+      const sx = Math.min(160, Math.max(100, Number(config.headerStretchX) || 112));
+      const sy = Math.min(180, Math.max(100, Number(config.headerStretchY) || 122));
+      document.documentElement.style.setProperty(
+        "--header-image",
+        img ? `url("${img.replace(/"/g, "")}")` : "none"
+      );
+      document.documentElement.style.setProperty("--header-stretch-x", `${sx}%`);
+      document.documentElement.style.setProperty("--header-stretch-y", `${sy}%`);
+    }
+
     function getSelectedItem() {
       return itemsCatalog.find(i => i.id === state.itemId) || itemsCatalog[0];
     }
@@ -790,24 +837,24 @@
     window.addEventListener("hashchange", syncOwnerButtonVisibility);
 
     let pressTimer = null;
-    const logoEl = document.getElementById("ownerLogo");
-    function startLogoPress() {
+    const headerEl = document.querySelector("header .brand h1");
+    function startTitlePress() {
       pressTimer = setTimeout(() => {
         document.getElementById("ownerSettingsBtn").classList.add("visible");
         openOwnerAuth();
       }, 2000);
     }
-    function cancelLogoPress() {
+    function cancelTitlePress() {
       if (pressTimer) {
         clearTimeout(pressTimer);
         pressTimer = null;
       }
     }
-    logoEl.addEventListener("mousedown", startLogoPress);
-    logoEl.addEventListener("touchstart", startLogoPress, { passive: true });
-    logoEl.addEventListener("mouseup", cancelLogoPress);
-    logoEl.addEventListener("mouseleave", cancelLogoPress);
-    logoEl.addEventListener("touchend", cancelLogoPress);
+    headerEl.addEventListener("mousedown", startTitlePress);
+    headerEl.addEventListener("touchstart", startTitlePress, { passive: true });
+    headerEl.addEventListener("mouseup", cancelTitlePress);
+    headerEl.addEventListener("mouseleave", cancelTitlePress);
+    headerEl.addEventListener("touchend", cancelTitlePress);
 
     const phoneIconSVG = `
       <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -985,6 +1032,9 @@
       document.getElementById("setPhone").value = config.phone;
       document.getElementById("setWhatsapp").value = config.whatsapp;
       document.getElementById("setSnapchat").value = config.snapchat;
+      document.getElementById("setHeaderImage").value = config.headerImage || DEFAULT_HEADER_IMAGE;
+      document.getElementById("setHeaderStretchX").value = config.headerStretchX ?? 112;
+      document.getElementById("setHeaderStretchY").value = config.headerStretchY ?? 122;
       document.getElementById("setPricingMode").value = config.pricingMode || "market";
       document.getElementById("setPriceHarfiMedium").value = config.priceHarfiMedium;
       document.getElementById("setPriceRamMediumFridge").value = config.priceRamMediumFridge;
@@ -1013,6 +1063,9 @@
         phone,
         whatsapp,
         snapchat,
+        headerImage: document.getElementById("setHeaderImage").value.trim() || DEFAULT_HEADER_IMAGE,
+        headerStretchX: Math.min(160, Math.max(100, Number(document.getElementById("setHeaderStretchX").value) || 112)),
+        headerStretchY: Math.min(180, Math.max(100, Number(document.getElementById("setHeaderStretchY").value) || 122)),
         pricingMode: document.getElementById("setPricingMode").value,
         priceHarfiMedium: document.getElementById("setPriceHarfiMedium").value.trim() || "حسب سعر اليوم",
         priceRamMediumFridge: document.getElementById("setPriceRamMediumFridge").value.trim() || "حسب سعر اليوم",
@@ -1022,11 +1075,13 @@
       };
       localStorage.setItem("marah_athab_config", JSON.stringify(config));
       closeSettings();
+      applyHeaderStyle();
       renderItems();
       renderContactButtons();
     }
 
     syncOwnerButtonVisibility();
+    applyHeaderStyle();
     renderItems();
     renderContactButtons();
   </script>
