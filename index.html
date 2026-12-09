@@ -115,6 +115,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -124,6 +126,16 @@
       padding: 3px 10px;
       border-radius: 999px;
       font-weight: 600;
+    }
+
+    .market-notice {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
     }
 
     .sizes-grid {
@@ -162,7 +174,7 @@
     .size-price {
       font-weight: 800;
       color: var(--primary);
-      font-size: 1.05rem;
+      font-size: 0.98rem;
     }
 
     .label {
@@ -234,7 +246,7 @@
       gap: 12px;
     }
 
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       padding: 11px 12px;
       border: 1px solid var(--border);
@@ -243,7 +255,7 @@
       background: #fff;
     }
 
-    input:focus, textarea:focus {
+    input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -261,6 +273,7 @@
     .summary-row {
       display: flex;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .summary-total {
@@ -268,7 +281,7 @@
       padding-top: 8px;
       margin-top: 4px;
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: var(--primary);
     }
 
@@ -453,8 +466,12 @@
     <section class="card">
       <h2 class="card-title">
         <span>اختر الذبيحة</span>
-        <span class="badge">خيارات الحري</span>
+        <span class="badge">أسعار السوق اليومية</span>
       </h2>
+
+      <div class="market-notice" id="marketNotice">
+        الأسعار متغيرة يومياً حسب حركة السوق والوزن، ويتم تأكيد السعر النهائي معك قبل الذبح.
+      </div>
 
       <div class="sizes-grid" id="sizesContainer"></div>
 
@@ -518,12 +535,12 @@
           <span id="summaryCut">ثلاجة • شلوطة</span>
         </div>
         <div class="summary-row">
-          <span>رسوم التوصيل:</span>
-          <span id="summaryDelivery">مجاني</span>
+          <span>التوصيل:</span>
+          <span id="summaryDelivery">حسب الاتفاق</span>
         </div>
         <div class="summary-row summary-total">
-          <span>الإجمالي النهائي:</span>
-          <span id="summaryTotal">1250 ر.س</span>
+          <span>التسعير:</span>
+          <span id="summaryTotal">حسب سعر اليوم (يُؤكد قبل الذبح)</span>
         </div>
       </div>
 
@@ -535,7 +552,7 @@
     <!-- يظهر بعد إتمام الطلب مباشرة -->
     <section class="order-done-card" id="orderDoneCard">
       <h3 class="done-title">تم تجهيز طلبك بنجاح!</h3>
-      <p class="done-sub">للتواصل السريع أو متابعة طلبك عبر الجوال أو واتساب أو سناب شات:</p>
+      <p class="done-sub">للتواصل السريع أو تأكيد سعر اليوم ومتابعة طلبك:</p>
       <div class="contact-buttons" id="doneContactButtons"></div>
     </section>
 
@@ -584,31 +601,39 @@
       </div>
 
       <div>
-        <label class="label">سعر خروف هرفي وسط (ر.س)</label>
-        <input type="number" id="setPriceHarfiMedium" min="1" />
+        <label class="label">طريقة عرض الأسعار للعملاء</label>
+        <select id="setPricingMode">
+          <option value="market">حسب سعر اليوم (بدون أرقام ملزمة)</option>
+          <option value="custom_text">نطاق أو عبارة مخصصة لكل صنف</option>
+        </select>
       </div>
 
       <div>
-        <label class="label">سعر خروف وسط ثلاجة (ر.س)</label>
-        <input type="number" id="setPriceRamMediumFridge" min="1" />
+        <label class="label">عبارة أو نطاق خروف هرفي وسط</label>
+        <input type="text" id="setPriceHarfiMedium" placeholder="مثال: حسب سعر اليوم أو من 1200 إلى 1350 ر.س" />
       </div>
 
       <div>
-        <label class="label">سعر رخل وسط ثلاجة (ر.س)</label>
-        <input type="number" id="setPriceRakhlMediumFridge" min="1" />
+        <label class="label">عبارة أو نطاق خروف وسط ثلاجة</label>
+        <input type="text" id="setPriceRamMediumFridge" placeholder="مثال: حسب سعر اليوم" />
       </div>
 
       <div>
-        <label class="label">سعر خروف جبر كبير (ر.س)</label>
-        <input type="number" id="setPriceJabrLarge" min="1" />
+        <label class="label">عبارة أو نطاق رخل وسط ثلاجة</label>
+        <input type="text" id="setPriceRakhlMediumFridge" placeholder="مثال: حسب سعر اليوم" />
       </div>
 
       <div>
-        <label class="label">رسوم التوصيل (ر.س)</label>
-        <input type="number" id="setDelivery" min="0" />
+        <label class="label">عبارة أو نطاق خروف جبر كبير</label>
+        <input type="text" id="setPriceJabrLarge" placeholder="مثال: حسب سعر اليوم أو حسب السوم" />
       </div>
 
-      <p class="error-msg" id="settingsError">تأكد من إدخال أسعار صحيحة أكبر من صفر.</p>
+      <div>
+        <label class="label">حالة التوصيل</label>
+        <input type="text" id="setDeliveryText" placeholder="مثال: حسب الاتفاق أو مجاني" />
+      </div>
+
+      <p class="error-msg" id="settingsError">يرجى تعبئة حقول التواصل بشكل صحيح.</p>
 
       <div class="modal-actions">
         <button type="button" class="btn-secondary" onclick="closeSettings()">إغلاق</button>
@@ -626,11 +651,12 @@
       phone: "0531349582",
       whatsapp: "966531349582",
       snapchat: "wt-2e",
-      priceHarfiMedium: 1250,
-      priceRamMediumFridge: 1300,
-      priceRakhlMediumFridge: 1200,
-      priceJabrLarge: 1550,
-      delivery: 0
+      pricingMode: "market",
+      priceHarfiMedium: "حسب سعر اليوم",
+      priceRamMediumFridge: "حسب سعر اليوم",
+      priceRakhlMediumFridge: "حسب سعر اليوم",
+      priceJabrLarge: "حسب سعر اليوم",
+      deliveryText: "حسب الاتفاق"
     };
 
     let config = { ...defaultConfig, ...(JSON.parse(localStorage.getItem("marah_athab_config")) || {}) };
@@ -675,6 +701,13 @@
 
     function getSelectedItem() {
       return itemsCatalog.find(i => i.id === state.itemId) || itemsCatalog[0];
+    }
+
+    function getItemPriceLabel(item) {
+      if (config.pricingMode === "market") {
+        return "حسب سعر اليوم";
+      }
+      return (config[item.priceKey] && String(config[item.priceKey]).trim()) || "حسب سعر اليوم";
     }
 
     function syncOwnerButtonVisibility() {
@@ -764,7 +797,7 @@
         <div class="size-option ${state.itemId === item.id ? "active" : ""}" onclick="selectItem('${item.id}')">
           <div class="size-name">${item.name}</div>
           <div class="size-desc">${item.desc}</div>
-          <div class="size-price">${config[item.priceKey]} ر.س</div>
+          <div class="size-price">${getItemPriceLabel(item)}</div>
         </div>
       `).join("");
 
@@ -809,14 +842,13 @@
 
     function updateSummary() {
       const item = getSelectedItem();
-      const unitPrice = Number(config[item.priceKey]) || 0;
-      const delivery = Number(config.delivery) || 0;
-      const total = (unitPrice * state.qty) + delivery;
+      const priceText = getItemPriceLabel(item);
+      const deliveryText = (config.deliveryText && String(config.deliveryText).trim()) || "حسب الاتفاق";
 
       document.getElementById("summaryItem").textContent = `${item.name} × ${state.qty}`;
       document.getElementById("summaryCut").textContent = `${state.cut} • ${state.head}`;
-      document.getElementById("summaryDelivery").textContent = delivery === 0 ? "مجاني" : `${delivery} ر.س`;
-      document.getElementById("summaryTotal").textContent = `${total} ر.س`;
+      document.getElementById("summaryDelivery").textContent = deliveryText;
+      document.getElementById("summaryTotal").textContent = `${priceText} • يُؤكد قبل الذبح`;
     }
 
     function sendWhatsAppOrder() {
@@ -831,9 +863,8 @@
       }
 
       const item = getSelectedItem();
-      const unitPrice = Number(config[item.priceKey]) || 0;
-      const delivery = Number(config.delivery) || 0;
-      const total = (unitPrice * state.qty) + delivery;
+      const priceText = getItemPriceLabel(item);
+      const deliveryText = (config.deliveryText && String(config.deliveryText).trim()) || "حسب الاتفاق";
       const cleanWhatsapp = config.whatsapp.replace(/[^\d]/g, "").trim();
 
       const message =
@@ -842,7 +873,8 @@
         `• العدد: ${state.qty}\n` +
         `• التقطيع: ${state.cut}\n` +
         `• الرأس والمقاديم: ${state.head}\n` +
-        `• الإجمالي: ${total} ر.س\n` +
+        `• التسعير: ${priceText} (يُؤكد قبل الذبح)\n` +
+        `• التوصيل: ${deliveryText}\n` +
         `------------------\n` +
         `• الاسم: ${name}\n` +
         `• الجوال: ${phone}\n` +
@@ -882,11 +914,12 @@
       document.getElementById("setPhone").value = config.phone;
       document.getElementById("setWhatsapp").value = config.whatsapp;
       document.getElementById("setSnapchat").value = config.snapchat;
+      document.getElementById("setPricingMode").value = config.pricingMode || "market";
       document.getElementById("setPriceHarfiMedium").value = config.priceHarfiMedium;
       document.getElementById("setPriceRamMediumFridge").value = config.priceRamMediumFridge;
       document.getElementById("setPriceRakhlMediumFridge").value = config.priceRakhlMediumFridge;
       document.getElementById("setPriceJabrLarge").value = config.priceJabrLarge;
-      document.getElementById("setDelivery").value = config.delivery;
+      document.getElementById("setDeliveryText").value = config.deliveryText || "حسب الاتفاق";
       document.getElementById("settingsError").classList.remove("show");
       document.getElementById("settingsModal").classList.add("open");
     }
@@ -896,26 +929,25 @@
     }
 
     function saveSettings() {
-      const p1 = Number(document.getElementById("setPriceHarfiMedium").value);
-      const p2 = Number(document.getElementById("setPriceRamMediumFridge").value);
-      const p3 = Number(document.getElementById("setPriceRakhlMediumFridge").value);
-      const p4 = Number(document.getElementById("setPriceJabrLarge").value);
-      const delivery = Number(document.getElementById("setDelivery").value);
+      const phone = document.getElementById("setPhone").value.trim();
+      const whatsapp = document.getElementById("setWhatsapp").value.trim();
+      const snapchat = document.getElementById("setSnapchat").value.trim();
 
-      if (p1 <= 0 || p2 <= 0 || p3 <= 0 || p4 <= 0 || Number.isNaN(delivery) || delivery < 0) {
+      if (!phone || !whatsapp || !snapchat) {
         document.getElementById("settingsError").classList.add("show");
         return;
       }
 
       config = {
-        phone: document.getElementById("setPhone").value.trim() || defaultConfig.phone,
-        whatsapp: document.getElementById("setWhatsapp").value.trim() || defaultConfig.whatsapp,
-        snapchat: document.getElementById("setSnapchat").value.trim() || defaultConfig.snapchat,
-        priceHarfiMedium: p1,
-        priceRamMediumFridge: p2,
-        priceRakhlMediumFridge: p3,
-        priceJabrLarge: p4,
-        delivery
+        phone,
+        whatsapp,
+        snapchat,
+        pricingMode: document.getElementById("setPricingMode").value,
+        priceHarfiMedium: document.getElementById("setPriceHarfiMedium").value.trim() || "حسب سعر اليوم",
+        priceRamMediumFridge: document.getElementById("setPriceRamMediumFridge").value.trim() || "حسب سعر اليوم",
+        priceRakhlMediumFridge: document.getElementById("setPriceRakhlMediumFridge").value.trim() || "حسب سعر اليوم",
+        priceJabrLarge: document.getElementById("setPriceJabrLarge").value.trim() || "حسب سعر اليوم",
+        deliveryText: document.getElementById("setDeliveryText").value.trim() || "حسب الاتفاق"
       };
       localStorage.setItem("marah_athab_config", JSON.stringify(config));
       closeSettings();
