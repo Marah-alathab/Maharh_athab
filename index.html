@@ -452,8 +452,8 @@
     <!-- قسم اختيار الذبيحة -->
     <section class="card">
       <h2 class="card-title">
-        <span>اختر الحري</span>
-        <span class="badge">صنف واحد مختار بعناية</span>
+        <span>اختر الذبيحة</span>
+        <span class="badge">خيارات الحري</span>
       </h2>
 
       <div class="sizes-grid" id="sizesContainer"></div>
@@ -511,7 +511,7 @@
       <div class="summary-box" style="margin-top: 16px;">
         <div class="summary-row">
           <span>الصنف المختار:</span>
-          <strong id="summaryItem">حري وسط × 1</strong>
+          <strong id="summaryItem">خروف هرفي وسط × 1</strong>
         </div>
         <div class="summary-row">
           <span>التجهيز:</span>
@@ -584,13 +584,23 @@
       </div>
 
       <div>
-        <label class="label">سعر حري وسط (ر.س)</label>
-        <input type="number" id="setPriceMedium" min="1" />
+        <label class="label">سعر خروف هرفي وسط (ر.س)</label>
+        <input type="number" id="setPriceHarfiMedium" min="1" />
       </div>
 
       <div>
-        <label class="label">سعر حري جبل كبير (ر.س)</label>
-        <input type="number" id="setPriceLarge" min="1" />
+        <label class="label">سعر خروف وسط ثلاجة (ر.س)</label>
+        <input type="number" id="setPriceRamMediumFridge" min="1" />
+      </div>
+
+      <div>
+        <label class="label">سعر رخل وسط ثلاجة (ر.س)</label>
+        <input type="number" id="setPriceRakhlMediumFridge" min="1" />
+      </div>
+
+      <div>
+        <label class="label">سعر خروف جبر كبير (ر.س)</label>
+        <input type="number" id="setPriceJabrLarge" min="1" />
       </div>
 
       <div>
@@ -616,22 +626,55 @@
       phone: "0531349582",
       whatsapp: "966531349582",
       snapchat: "wt-2e",
-      priceMedium: 1250,
-      priceLarge: 1550,
+      priceHarfiMedium: 1250,
+      priceRamMediumFridge: 1300,
+      priceRakhlMediumFridge: 1200,
+      priceJabrLarge: 1550,
       delivery: 0
     };
 
     let config = { ...defaultConfig, ...(JSON.parse(localStorage.getItem("marah_athab_config")) || {}) };
 
+    const itemsCatalog = [
+      {
+        id: "harfi_medium",
+        name: "خروف هرفي وسط",
+        desc: "مناسب للعائلة والمناسبات الخفيفة",
+        priceKey: "priceHarfiMedium",
+        defaultCut: null
+      },
+      {
+        id: "ram_medium_fridge",
+        name: "خروف وسط ثلاجة",
+        desc: "مقطّع ومجهّز للثلاجة",
+        priceKey: "priceRamMediumFridge",
+        defaultCut: "ثلاجة"
+      },
+      {
+        id: "rakhl_medium_fridge",
+        name: "رخل وسط ثلاجة",
+        desc: "مقطّع ومجهّز للثلاجة",
+        priceKey: "priceRakhlMediumFridge",
+        defaultCut: "ثلاجة"
+      },
+      {
+        id: "jabr_large",
+        name: "خروف جبر كبير",
+        desc: "مناسب للعزايم والولائم الكبيرة",
+        priceKey: "priceJabrLarge",
+        defaultCut: null
+      }
+    ];
+
     let state = {
-      size: "medium",
+      itemId: "harfi_medium",
       cut: "ثلاجة",
       head: "شلوطة",
       qty: 1
     };
 
-    function getSizeLabel(sizeId) {
-      return sizeId === "medium" ? "حري وسط" : "حري جبل كبير";
+    function getSelectedItem() {
+      return itemsCatalog.find(i => i.id === state.itemId) || itemsCatalog[0];
     }
 
     function syncOwnerButtonVisibility() {
@@ -715,43 +758,29 @@
       document.getElementById("footerContactButtons").innerHTML = html;
     }
 
-    function renderSizes() {
+    function renderItems() {
       const container = document.getElementById("sizesContainer");
-      const options = [
-        {
-          id: "medium",
-          name: "حري وسط",
-          desc: "تقطيع ثلاجة أو حسب اختيارك",
-          price: config.priceMedium
-        },
-        {
-          id: "large",
-          name: "حري جبل كبير",
-          desc: "مناسب للعزايم والولائم الكبيرة",
-          price: config.priceLarge
-        }
-      ];
-
-      container.innerHTML = options.map(opt => `
-        <div class="size-option ${state.size === opt.id ? "active" : ""}" onclick="selectSize('${opt.id}')">
-          <div class="size-name">${opt.name}</div>
-          <div class="size-desc">${opt.desc}</div>
-          <div class="size-price">${opt.price} ر.س</div>
+      container.innerHTML = itemsCatalog.map(item => `
+        <div class="size-option ${state.itemId === item.id ? "active" : ""}" onclick="selectItem('${item.id}')">
+          <div class="size-name">${item.name}</div>
+          <div class="size-desc">${item.desc}</div>
+          <div class="size-price">${config[item.priceKey]} ر.س</div>
         </div>
       `).join("");
 
       updateSummary();
     }
 
-    function selectSize(sizeId) {
-      state.size = sizeId;
-      if (sizeId === "medium") {
-        state.cut = "ثلاجة";
+    function selectItem(itemId) {
+      state.itemId = itemId;
+      const item = getSelectedItem();
+      if (item.defaultCut) {
+        state.cut = item.defaultCut;
         document.querySelectorAll("#cutsContainer .cut-chip").forEach(b => {
-          b.classList.toggle("active", b.dataset.cut === "ثلاجة");
+          b.classList.toggle("active", b.dataset.cut === item.defaultCut);
         });
       }
-      renderSizes();
+      renderItems();
     }
 
     document.querySelectorAll("#cutsContainer .cut-chip").forEach(btn => {
@@ -779,12 +808,12 @@
     }
 
     function updateSummary() {
-      const unitPrice = state.size === "medium" ? Number(config.priceMedium) : Number(config.priceLarge);
-      const sizeLabel = getSizeLabel(state.size);
+      const item = getSelectedItem();
+      const unitPrice = Number(config[item.priceKey]) || 0;
       const delivery = Number(config.delivery) || 0;
       const total = (unitPrice * state.qty) + delivery;
 
-      document.getElementById("summaryItem").textContent = `${sizeLabel} × ${state.qty}`;
+      document.getElementById("summaryItem").textContent = `${item.name} × ${state.qty}`;
       document.getElementById("summaryCut").textContent = `${state.cut} • ${state.head}`;
       document.getElementById("summaryDelivery").textContent = delivery === 0 ? "مجاني" : `${delivery} ر.س`;
       document.getElementById("summaryTotal").textContent = `${total} ر.س`;
@@ -801,15 +830,15 @@
         return;
       }
 
-      const unitPrice = state.size === "medium" ? Number(config.priceMedium) : Number(config.priceLarge);
-      const sizeLabel = getSizeLabel(state.size);
+      const item = getSelectedItem();
+      const unitPrice = Number(config[item.priceKey]) || 0;
       const delivery = Number(config.delivery) || 0;
       const total = (unitPrice * state.qty) + delivery;
       const cleanWhatsapp = config.whatsapp.replace(/[^\d]/g, "").trim();
 
       const message =
         `*طلب جديد - مراح الأثب للذبائح*\n` +
-        `• الصنف: ${sizeLabel}\n` +
+        `• الصنف: ${item.name}\n` +
         `• العدد: ${state.qty}\n` +
         `• التقطيع: ${state.cut}\n` +
         `• الرأس والمقاديم: ${state.head}\n` +
@@ -853,8 +882,10 @@
       document.getElementById("setPhone").value = config.phone;
       document.getElementById("setWhatsapp").value = config.whatsapp;
       document.getElementById("setSnapchat").value = config.snapchat;
-      document.getElementById("setPriceMedium").value = config.priceMedium;
-      document.getElementById("setPriceLarge").value = config.priceLarge;
+      document.getElementById("setPriceHarfiMedium").value = config.priceHarfiMedium;
+      document.getElementById("setPriceRamMediumFridge").value = config.priceRamMediumFridge;
+      document.getElementById("setPriceRakhlMediumFridge").value = config.priceRakhlMediumFridge;
+      document.getElementById("setPriceJabrLarge").value = config.priceJabrLarge;
       document.getElementById("setDelivery").value = config.delivery;
       document.getElementById("settingsError").classList.remove("show");
       document.getElementById("settingsModal").classList.add("open");
@@ -865,11 +896,13 @@
     }
 
     function saveSettings() {
-      const priceMedium = Number(document.getElementById("setPriceMedium").value);
-      const priceLarge = Number(document.getElementById("setPriceLarge").value);
+      const p1 = Number(document.getElementById("setPriceHarfiMedium").value);
+      const p2 = Number(document.getElementById("setPriceRamMediumFridge").value);
+      const p3 = Number(document.getElementById("setPriceRakhlMediumFridge").value);
+      const p4 = Number(document.getElementById("setPriceJabrLarge").value);
       const delivery = Number(document.getElementById("setDelivery").value);
 
-      if (priceMedium <= 0 || priceLarge <= 0 || Number.isNaN(delivery) || delivery < 0) {
+      if (p1 <= 0 || p2 <= 0 || p3 <= 0 || p4 <= 0 || Number.isNaN(delivery) || delivery < 0) {
         document.getElementById("settingsError").classList.add("show");
         return;
       }
@@ -878,18 +911,20 @@
         phone: document.getElementById("setPhone").value.trim() || defaultConfig.phone,
         whatsapp: document.getElementById("setWhatsapp").value.trim() || defaultConfig.whatsapp,
         snapchat: document.getElementById("setSnapchat").value.trim() || defaultConfig.snapchat,
-        priceMedium,
-        priceLarge,
+        priceHarfiMedium: p1,
+        priceRamMediumFridge: p2,
+        priceRakhlMediumFridge: p3,
+        priceJabrLarge: p4,
         delivery
       };
       localStorage.setItem("marah_athab_config", JSON.stringify(config));
       closeSettings();
-      renderSizes();
+      renderItems();
       renderContactButtons();
     }
 
     syncOwnerButtonVisibility();
-    renderSizes();
+    renderItems();
     renderContactButtons();
   </script>
 </body>
