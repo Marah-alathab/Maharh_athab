@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مراح الأثب للذبائح | الحري البلدي</title>
+  <title>مراح الأثب للذبائح | حري بلدي فاخر</title>
   <style>
     :root {
-      --primary: #1b4332;
-      --primary-light: #2d6a4f;
-      --accent: #d4a373;
-      --bg: #f6f7f4;
+      --primary: #143628;
+      --primary-mid: #1f4e3b;
+      --gold: #c69c53;
+      --gold-soft: #f7f1e3;
+      --bg: #f4f2ed;
       --card: #ffffff;
-      --text: #1f2933;
-      --muted: #616e7c;
-      --border: #e4e7eb;
+      --text: #18201c;
+      --muted: #55625b;
+      --border: #e2ddd2;
     }
 
     * {
@@ -25,67 +26,74 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      font-size: 16px;
+      line-height: 1.7;
     }
 
+    /* ترويسة فخمة وبسيطة */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      background: linear-gradient(150deg, var(--primary), var(--primary-mid));
       color: #fff;
-      padding: 20px 16px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      padding: 26px 18px 24px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(20, 54, 40, 0.12);
     }
 
     .header-inner {
-      max-width: 720px;
+      max-width: 700px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .logo {
-      width: 48px;
-      height: 48px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.15);
-      border: 2px solid var(--accent);
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--gold);
       display: grid;
       place-items: center;
-      font-size: 22px;
-      font-weight: bold;
-      color: #fff;
+      font-size: 26px;
+      font-weight: 800;
+      color: #f3d59b;
       user-select: none;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
     }
 
     .brand p {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: #e6efe9;
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: #e8efe9;
     }
 
     .settings-btn {
       display: none;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 9px 15px;
+      border-radius: 12px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
     .settings-btn.visible {
@@ -93,113 +101,159 @@
     }
 
     .container {
-      max-width: 720px;
-      margin: 20px auto 40px;
+      max-width: 700px;
+      margin: 22px auto 48px;
       padding: 0 16px;
       display: grid;
-      gap: 18px;
+      gap: 20px;
+    }
+
+    /* كرت اتصال سريع للشيبان ومن يفضل المكالمة مباشرة */
+    .quick-call-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .quick-call-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #f3d59b;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
     .card-title {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
       color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      background: #e9f5ee;
-      color: var(--primary);
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
     }
 
     .market-notice {
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
+      background: var(--gold-soft);
+      border: 1px solid #e3c896;
+      color: #5c4314;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
 
     .sizes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     .size-option {
       border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
       cursor: pointer;
-      transition: 0.2s;
-      background: #fff;
+      transition: 0.2s ease;
+      background: #fcfcfb;
+      text-align: right;
+    }
+
+    .size-option:hover {
+      border-color: var(--gold);
     }
 
     .size-option.active {
       border-color: var(--primary);
-      background: #f2f9f5;
+      background: #f2f8f5;
+      box-shadow: 0 0 0 2px rgba(20, 54, 40, 0.08);
     }
 
     .size-name {
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
       margin-bottom: 4px;
     }
 
     .size-desc {
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .size-price {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #6c4d14;
+      border: 1px solid #e5cb9b;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-weight: 800;
-      color: var(--primary);
-      font-size: 0.98rem;
+      font-size: 0.9rem;
+    }
+
+    .size-option.active .size-price {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     .label {
       display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
       color: var(--text);
     }
 
     .cuts-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .cut-chip {
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       background: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 14px;
       cursor: pointer;
-      font-size: 0.9rem;
-      transition: 0.2s;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+      text-align: center;
     }
 
     .cut-chip.active {
@@ -213,101 +267,106 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     .qty-controls {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .qty-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f8f9fa;
-      font-size: 1.2rem;
-      font-weight: bold;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8f7f4;
+      color: var(--primary);
+      font-size: 1.4rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .qty-value {
-      font-size: 1.1rem;
-      font-weight: 700;
-      min-width: 24px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      min-width: 28px;
       text-align: center;
     }
 
     .form-grid {
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
 
     input, textarea, select {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #fff;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #fcfcfb;
+      color: var(--text);
     }
 
     input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--primary);
+      background: #fff;
     }
 
     .summary-box {
-      background: #f9fbf9;
-      border: 1px dashed #b7d4c3;
-      border-radius: 12px;
-      padding: 14px;
+      background: #f8faf8;
+      border: 1.5px solid #cfe0d7;
+      border-radius: 16px;
+      padding: 16px;
       display: grid;
-      gap: 6px;
-      font-size: 0.93rem;
+      gap: 8px;
+      font-size: 0.98rem;
+      margin-top: 18px;
     }
 
     .summary-row {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .summary-total {
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
+      border-top: 1px solid #d9e5de;
+      padding-top: 10px;
       margin-top: 4px;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       color: var(--primary);
     }
 
     .submit-btn {
       width: 100%;
-      background: #1f8b4c;
+      background: #1a7f45;
       color: #fff;
       border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 1.02rem;
-      font-weight: 700;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 14px;
+      box-shadow: 0 4px 12px rgba(26, 127, 69, 0.22);
     }
 
     .submit-btn:hover {
-      background: #18723d;
+      background: #146938;
     }
 
     .order-done-card {
       display: none;
       background: #eef9f2;
-      border: 2px solid #2d6a4f;
-      border-radius: 16px;
-      padding: 18px;
+      border: 2px solid #1f6f43;
+      border-radius: 20px;
+      padding: 20px;
       text-align: center;
       animation: fadeIn 0.3s ease;
     }
@@ -324,18 +383,19 @@
     .done-title {
       margin: 0 0 6px;
       color: var(--primary);
-      font-size: 1.15rem;
+      font-size: 1.2rem;
+      font-weight: 800;
     }
 
     .done-sub {
       margin: 0 0 14px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
     .contact-buttons {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 10px;
     }
 
@@ -344,16 +404,16 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 1rem;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .contact-link:hover {
-      opacity: 0.92;
+      opacity: 0.94;
       transform: translateY(-1px);
     }
 
@@ -363,7 +423,7 @@
     }
 
     .whatsapp-btn {
-      background: #1f8b4c;
+      background: #1a7f45;
       color: #fff;
     }
 
@@ -381,14 +441,14 @@
 
     .footer-contact {
       text-align: center;
-      padding: 6px 0 12px;
+      padding: 18px;
     }
 
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.5);
       place-items: center;
       padding: 16px;
       z-index: 50;
@@ -402,8 +462,8 @@
       background: #fff;
       width: 100%;
       max-width: 440px;
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 22px;
       display: grid;
       gap: 12px;
       max-height: 90vh;
@@ -423,6 +483,7 @@
       padding: 10px 16px;
       border-radius: 10px;
       cursor: pointer;
+      font-weight: 700;
     }
 
     .btn-primary {
@@ -432,11 +493,12 @@
       padding: 10px 16px;
       border-radius: 10px;
       cursor: pointer;
+      font-weight: 700;
     }
 
     .error-msg {
       color: #b42318;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       margin: 0;
       display: none;
     }
@@ -454,7 +516,7 @@
         <div class="logo" id="ownerLogo" title="اضغط مطولاً لفتح وضع صاحب المراح">م</div>
         <div>
           <h1>مراح الأثب للذبائح</h1>
-          <p>حري بلدي فاخر • ذبح وتجهيز حسب رغبتك</p>
+          <p>حري بلدي فاخر • ذبح وتجهيز على أصوله</p>
         </div>
       </div>
       <button class="settings-btn" id="ownerSettingsBtn" onclick="openOwnerAuth()">إعدادات المراح</button>
@@ -462,20 +524,26 @@
   </header>
 
   <main class="container">
-    <!-- قسم اختيار الذبيحة -->
+    <!-- تواصل مباشر وسريع -->
+    <section class="quick-call-banner">
+      <p class="quick-call-title">تفضل تتواصل معنا مباشرة؟ اضغط الزر المناسب:</p>
+      <div class="contact-buttons" id="topContactButtons"></div>
+    </section>
+
+    <!-- الخطوة 1: اختيار الذبيحة والتجهيز -->
     <section class="card">
-      <h2 class="card-title">
-        <span>اختر الذبيحة</span>
-        <span class="badge">أسعار السوق اليومية</span>
-      </h2>
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h2 class="card-title">اختر الذبيحة والتجهيز</h2>
+      </div>
 
       <div class="market-notice" id="marketNotice">
-        الأسعار متغيرة يومياً حسب حركة السوق والوزن، ويتم تأكيد السعر النهائي معك قبل الذبح.
+        الأسعار حسب سوق اليوم والوزن، ويتم تأكيد السعر النهائي معك قبل الذبح.
       </div>
 
       <div class="sizes-grid" id="sizesContainer"></div>
 
-      <label class="label">طريقة التقطيع والتجهيز</label>
+      <label class="label">طريقة التقطيع</label>
       <div class="cuts-grid" id="cutsContainer">
         <button type="button" class="cut-chip active" data-cut="ثلاجة">ثلاجة</button>
         <button type="button" class="cut-chip" data-cut="فراشة">فراشة</button>
@@ -499,14 +567,17 @@
       </div>
     </section>
 
-    <!-- بيانات العميل وملخص الطلب -->
+    <!-- الخطوة 2: بيانات العميل وإرسال الطلب -->
     <section class="card">
-      <h2 class="card-title">بيانات التوصيل وإرسال الطلب</h2>
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <h2 class="card-title">بياناتك وإرسال الطلب</h2>
+      </div>
 
       <div class="form-grid">
         <div>
           <label class="label" for="customerName">الاسم</label>
-          <input type="text" id="customerName" placeholder="اكتب اسمك الكريم" />
+          <input type="text" id="customerName" placeholder="اكتب الاسم" />
         </div>
 
         <div>
@@ -515,19 +586,19 @@
         </div>
 
         <div>
-          <label class="label" for="customerLocation">الحي أو موقع التوصيل</label>
-          <input type="text" id="customerLocation" placeholder="مثال: أبها - حي المنسك أو رابط الموقع" />
+          <label class="label" for="customerLocation">الحي أو الموقع</label>
+          <input type="text" id="customerLocation" placeholder="مثال: أبها - حي المنسك" />
         </div>
 
         <div>
-          <label class="label" for="customerNotes">ملاحظات إضافية (اختياري)</label>
-          <textarea id="customerNotes" rows="2" placeholder="وقت التوصيل المفضل أو أي تفاصيل للتجهيز"></textarea>
+          <label class="label" for="customerNotes">ملاحظات (اختياري)</label>
+          <textarea id="customerNotes" rows="2" placeholder="وقت التوصيل أو أي ملاحظة"></textarea>
         </div>
       </div>
 
-      <div class="summary-box" style="margin-top: 16px;">
+      <div class="summary-box">
         <div class="summary-row">
-          <span>الصنف المختار:</span>
+          <span>الذبيحة:</span>
           <strong id="summaryItem">خروف هرفي وسط × 1</strong>
         </div>
         <div class="summary-row">
@@ -540,25 +611,25 @@
         </div>
         <div class="summary-row summary-total">
           <span>التسعير:</span>
-          <span id="summaryTotal">حسب سعر اليوم (يُؤكد قبل الذبح)</span>
+          <span id="summaryTotal">حسب سعر اليوم • يُؤكد قبل الذبح</span>
         </div>
       </div>
 
       <button type="button" class="submit-btn" onclick="sendWhatsAppOrder()">
-        إتمام وإرسال الطلب عبر واتساب
+        إرسال الطلب عبر واتساب
       </button>
     </section>
 
-    <!-- يظهر بعد إتمام الطلب مباشرة -->
+    <!-- يظهر بعد إرسال الطلب مباشرة -->
     <section class="order-done-card" id="orderDoneCard">
-      <h3 class="done-title">تم تجهيز طلبك بنجاح!</h3>
+      <h3 class="done-title">تم تجهيز طلبك بنجاح</h3>
       <p class="done-sub">للتواصل السريع أو تأكيد سعر اليوم ومتابعة طلبك:</p>
       <div class="contact-buttons" id="doneContactButtons"></div>
     </section>
 
     <!-- شريط التواصل الدائم أسفل الصفحة -->
     <section class="card footer-contact">
-      <p class="label" style="margin-bottom: 10px;">تواصل معنا مباشرة</p>
+      <p class="label" style="margin-bottom: 12px;">تواصل معنا في أي وقت</p>
       <div class="contact-buttons" id="footerContactButtons"></div>
     </section>
   </main>
@@ -567,7 +638,7 @@
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <h3 style="margin:0; color:var(--primary);">دخول صاحب المراح</h3>
-      <p style="margin:0; font-size:0.88rem; color:var(--muted);">أدخل كلمة المرور الخاصة بصاحب المراح لفتح لوحة التحكم.</p>
+      <p style="margin:0; font-size:0.9rem; color:var(--muted);">أدخل كلمة المرور الخاصة بصاحب المراح لفتح لوحة التحكم.</p>
       <div>
         <label class="label" for="ownerPassInput">كلمة مرور صاحب المراح</label>
         <input type="password" id="ownerPassInput" placeholder="اكتب كلمة المرور الخاصة بك" onkeydown="if(event.key==='Enter') verifyOwnerPass()" />
@@ -610,7 +681,7 @@
 
       <div>
         <label class="label">عبارة أو نطاق خروف هرفي وسط</label>
-        <input type="text" id="setPriceHarfiMedium" placeholder="مثال: حسب سعر اليوم أو من 1200 إلى 1350 ر.س" />
+        <input type="text" id="setPriceHarfiMedium" placeholder="مثال: حسب سعر اليوم" />
       </div>
 
       <div>
@@ -625,12 +696,12 @@
 
       <div>
         <label class="label">عبارة أو نطاق خروف جبر كبير</label>
-        <input type="text" id="setPriceJabrLarge" placeholder="مثال: حسب سعر اليوم أو حسب السوم" />
+        <input type="text" id="setPriceJabrLarge" placeholder="مثال: حسب سعر اليوم" />
       </div>
 
       <div>
         <label class="label">حالة التوصيل</label>
-        <input type="text" id="setDeliveryText" placeholder="مثال: حسب الاتفاق أو مجاني" />
+        <input type="text" id="setDeliveryText" placeholder="مثال: حسب الاتفاق" />
       </div>
 
       <p class="error-msg" id="settingsError">يرجى تعبئة حقول التواصل بشكل صحيح.</p>
@@ -643,7 +714,6 @@
   </div>
 
   <script>
-    // غيّر هذه الكلمة السرية إلى كلمة خاصة بك (صاحب المراح) قبل رفع الملف
     const OWNER_PASS = "marah-athab-owner";
     const OWNER_HASH_FLAG = "#marah-owner";
 
@@ -787,6 +857,7 @@
           <span>سناب شات: ${snapUserRaw}</span>
         </a>
       `;
+      document.getElementById("topContactButtons").innerHTML = html;
       document.getElementById("doneContactButtons").innerHTML = html;
       document.getElementById("footerContactButtons").innerHTML = html;
     }
@@ -858,7 +929,7 @@
       const notes = document.getElementById("customerNotes").value.trim();
 
       if (!name || !phone || !location) {
-        alert("فضلاً أكمل الاسم ورقم الجوال وموقع التوصيل.");
+        alert("فضلاً أكمل الاسم ورقم الجوال والموقع.");
         return;
       }
 
