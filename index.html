@@ -15,10 +15,6 @@
       --text: #18201c;
       --muted: #55625b;
       --border: #e2ddd2;
-      --header-image: url("3992.jpg");
-      --header-stretch-x: 118%;
-      --header-stretch-y: 128%;
-      --header-pos-y: 28%;
     }
 
     * {
@@ -34,89 +30,70 @@
       line-height: 1.7;
     }
 
-    /* ترويسة بالصورة الممدودة مع تحريك العنوان لليمين وتصغيره قليلاً */
+    /* ترويسة فخمة وبسيطة */
     header {
-      position: relative;
-      overflow: hidden;
-      min-height: 205px;
-      display: flex;
-      align-items: center;
-      color: #fff;
-      padding: 24px 18px;
       background: linear-gradient(150deg, var(--primary), var(--primary-mid));
+      color: #fff;
+      padding: 26px 18px 24px;
       border-bottom: 4px solid var(--gold);
-      box-shadow: 0 4px 16px rgba(20, 54, 40, 0.14);
-    }
-
-    header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: var(--header-image);
-      background-repeat: no-repeat;
-      background-position: center var(--header-pos-y);
-      background-size: var(--header-stretch-x) var(--header-stretch-y);
-      transform: scale(1.05);
-      z-index: 0;
-    }
-
-    header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(14, 36, 27, 0.72) 0%,
-        rgba(20, 54, 40, 0.56) 55%,
-        rgba(14, 34, 25, 0.84) 100%
-      );
-      z-index: 1;
+      box-shadow: 0 4px 16px rgba(20, 54, 40, 0.12);
     }
 
     .header-inner {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 720px;
+      max-width: 700px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: center;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
-      margin-right: 4px;
-      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #f3d59b;
+      user-select: none;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.24rem;
+      font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: -0.2px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
     .brand p {
       margin: 4px 0 0;
-      font-size: 0.88rem;
-      color: #f3efe6;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      font-size: 0.95rem;
+      color: #e8efe9;
     }
 
     .settings-btn {
       display: none;
-      background: rgba(20, 54, 40, 0.78);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 15px;
       border-radius: 12px;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      backdrop-filter: blur(4px);
     }
 
     .settings-btn.visible {
@@ -125,110 +102,27 @@
 
     .container {
       max-width: 700px;
-      margin: 20px auto 48px;
+      margin: 22px auto 48px;
       padding: 0 16px;
       display: grid;
       gap: 20px;
     }
 
-    /* شريط الأيقونات الدائرية في الأعلى */
-    .top-circle-bar {
+    /* كرت اتصال سريع للشيبان ومن يفضل المكالمة مباشرة */
+    .quick-call-banner {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-right: 5px solid var(--gold);
+      border-radius: 18px;
       padding: 16px 18px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
     }
 
-    .circle-action {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.86rem;
-      transition: transform 0.15s ease;
-    }
-
-    .circle-action:hover {
-      transform: translateY(-2px);
-    }
-
-    .circle-icon-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .circle-phone {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .circle-whatsapp {
-      background: #1a7f45;
-      color: #fff;
-    }
-
-    .circle-snap {
-      background: #fffc00;
-      color: #111111;
-      border: 1.5px solid #e2de00;
-    }
-
-    /* كرت صورة الرخل / الخروف الأبيض تحت التواصل */
-    .white-sheep-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
-
-    .white-sheep-media {
-      width: 100%;
-      max-height: 270px;
-      object-fit: cover;
-      display: block;
-      background: #ece8df;
-    }
-
-    .white-sheep-caption {
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-top: 1px solid var(--border);
-      background: #fcfcfb;
-    }
-
-    .white-sheep-title {
-      margin: 0;
-      font-size: 1rem;
+    .quick-call-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--primary);
-    }
-
-    .white-sheep-tag {
-      background: var(--gold-soft);
-      color: #6c4d14;
-      border: 1px solid #e5cb9b;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
     }
 
     .card {
@@ -540,9 +434,14 @@
     }
 
     .contact-icon {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
+    }
+
+    .footer-contact {
+      text-align: center;
+      padding: 18px;
     }
 
     .modal-backdrop {
@@ -614,8 +513,9 @@
   <header>
     <div class="header-inner">
       <div class="brand">
+        <div class="logo" id="ownerLogo" title="اضغط مطولاً لفتح وضع صاحب المراح">م</div>
         <div>
-          <h1>مراح الأثب</h1>
+          <h1>مراح الأثب للذبائح</h1>
           <p>حري بلدي فاخر • ذبح وتجهيز على أصوله</p>
         </div>
       </div>
@@ -624,16 +524,10 @@
   </header>
 
   <main class="container">
-    <!-- أيقونات دائرية في الأعلى للاتصال والواتساب والسناب -->
-    <section class="top-circle-bar" id="topCircleBar" aria-label="التواصل السريع"></section>
-
-    <!-- صورة رخل / خروف أبيض تحت التواصل -->
-    <section class="white-sheep-card">
-      <img id="whiteSheepImg" class="white-sheep-media" src="sheep-white.jpg" alt="حري بلدي أبيض - مراح الأثب" />
-      <div class="white-sheep-caption">
-        <p class="white-sheep-title">حري بلدي أبيض مختار</p>
-        <span class="white-sheep-tag">مراح الأثب</span>
-      </div>
+    <!-- تواصل مباشر وسريع -->
+    <section class="quick-call-banner">
+      <p class="quick-call-title">تفضل تتواصل معنا مباشرة؟ اضغط الزر المناسب:</p>
+      <div class="contact-buttons" id="topContactButtons"></div>
     </section>
 
     <!-- الخطوة 1: اختيار الذبيحة والتجهيز -->
@@ -732,6 +626,12 @@
       <p class="done-sub">للتواصل السريع أو تأكيد سعر اليوم ومتابعة طلبك:</p>
       <div class="contact-buttons" id="doneContactButtons"></div>
     </section>
+
+    <!-- شريط التواصل الدائم أسفل الصفحة -->
+    <section class="card footer-contact">
+      <p class="label" style="margin-bottom: 12px;">تواصل معنا في أي وقت</p>
+      <div class="contact-buttons" id="footerContactButtons"></div>
+    </section>
   </main>
 
   <!-- نافذة التحقق من صاحب المراح -->
@@ -769,26 +669,6 @@
       <div>
         <label class="label">اسم مستخدم سناب شات (بدون @)</label>
         <input type="text" id="setSnapchat" placeholder="wt-2e" />
-      </div>
-
-      <div>
-        <label class="label">اسم أو رابط صورة الترويسة</label>
-        <input type="text" id="setHeaderImage" placeholder="3992.jpg" />
-      </div>
-
-      <div>
-        <label class="label">اسم أو رابط صورة الحري / الرخل البيضاء</label>
-        <input type="text" id="setWhiteSheepImage" placeholder="sheep-white.jpg" />
-      </div>
-
-      <div>
-        <label class="label">مقدار المط العرضي للترويسة (%)</label>
-        <input type="number" id="setHeaderStretchX" min="100" max="160" step="1" />
-      </div>
-
-      <div>
-        <label class="label">مقدار المط الطولي للترويسة (%)</label>
-        <input type="number" id="setHeaderStretchY" min="100" max="180" step="1" />
       </div>
 
       <div>
@@ -836,17 +716,11 @@
   <script>
     const OWNER_PASS = "marah-athab-owner";
     const OWNER_HASH_FLAG = "#marah-owner";
-    const DEFAULT_HEADER_IMAGE = "3992.jpg";
-    const DEFAULT_WHITE_SHEEP_IMAGE = "sheep-white.jpg";
 
     const defaultConfig = {
       phone: "0531349582",
       whatsapp: "966531349582",
       snapchat: "wt-2e",
-      headerImage: DEFAULT_HEADER_IMAGE,
-      whiteSheepImage: DEFAULT_WHITE_SHEEP_IMAGE,
-      headerStretchX: 118,
-      headerStretchY: 128,
       pricingMode: "market",
       priceHarfiMedium: "حسب سعر اليوم",
       priceRamMediumFridge: "حسب سعر اليوم",
@@ -895,21 +769,6 @@
       qty: 1
     };
 
-    function applyHeaderAndMediaStyle() {
-      const img = (config.headerImage || DEFAULT_HEADER_IMAGE).trim();
-      const sx = Math.min(160, Math.max(100, Number(config.headerStretchX) || 118));
-      const sy = Math.min(180, Math.max(100, Number(config.headerStretchY) || 128));
-      document.documentElement.style.setProperty(
-        "--header-image",
-        img ? `url("${img.replace(/"/g, "")}")` : "none"
-      );
-      document.documentElement.style.setProperty("--header-stretch-x", `${sx}%`);
-      document.documentElement.style.setProperty("--header-stretch-y", `${sy}%`);
-
-      const sheepImgEl = document.getElementById("whiteSheepImg");
-      sheepImgEl.src = (config.whiteSheepImage || DEFAULT_WHITE_SHEEP_IMAGE).trim();
-    }
-
     function getSelectedItem() {
       return itemsCatalog.find(i => i.id === state.itemId) || itemsCatalog[0];
     }
@@ -931,24 +790,24 @@
     window.addEventListener("hashchange", syncOwnerButtonVisibility);
 
     let pressTimer = null;
-    const headerEl = document.querySelector("header .brand h1");
-    function startTitlePress() {
+    const logoEl = document.getElementById("ownerLogo");
+    function startLogoPress() {
       pressTimer = setTimeout(() => {
         document.getElementById("ownerSettingsBtn").classList.add("visible");
         openOwnerAuth();
       }, 2000);
     }
-    function cancelTitlePress() {
+    function cancelLogoPress() {
       if (pressTimer) {
         clearTimeout(pressTimer);
         pressTimer = null;
       }
     }
-    headerEl.addEventListener("mousedown", startTitlePress);
-    headerEl.addEventListener("touchstart", startTitlePress, { passive: true });
-    headerEl.addEventListener("mouseup", cancelTitlePress);
-    headerEl.addEventListener("mouseleave", cancelTitlePress);
-    headerEl.addEventListener("touchend", cancelTitlePress);
+    logoEl.addEventListener("mousedown", startLogoPress);
+    logoEl.addEventListener("touchstart", startLogoPress, { passive: true });
+    logoEl.addEventListener("mouseup", cancelLogoPress);
+    logoEl.addEventListener("mouseleave", cancelLogoPress);
+    logoEl.addEventListener("touchend", cancelLogoPress);
 
     const phoneIconSVG = `
       <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -984,22 +843,7 @@
       const waHref = `https://wa.me/${cleanWhatsapp}`;
       const snapHref = `https://www.snapchat.com/add/${snapUserEncoded}`;
 
-      const topCircleHtml = `
-        <a class="circle-action" href="${telHref}" onclick="event.preventDefault(); openDirectLink('${telHref}');" title="اتصال مباشر">
-          <span class="circle-icon-box circle-phone">${phoneIconSVG}</span>
-          <span>اتصال</span>
-        </a>
-        <a class="circle-action" href="${waHref}" onclick="event.preventDefault(); openDirectLink('${waHref}');" title="واتساب">
-          <span class="circle-icon-box circle-whatsapp">${whatsappIconSVG}</span>
-          <span>واتساب</span>
-        </a>
-        <a class="circle-action" href="${snapHref}" onclick="event.preventDefault(); openDirectLink('${snapHref}');" title="سناب شات">
-          <span class="circle-icon-box circle-snap">${snapIconSVG}</span>
-          <span>سناب</span>
-        </a>
-      `;
-
-      const doneHtml = `
+      const html = `
         <a class="contact-link phone-btn" href="${telHref}" onclick="event.preventDefault(); openDirectLink('${telHref}');">
           ${phoneIconSVG}
           <span dir="ltr">${config.phone}</span>
@@ -1013,9 +857,9 @@
           <span>سناب شات: ${snapUserRaw}</span>
         </a>
       `;
-
-      document.getElementById("topCircleBar").innerHTML = topCircleHtml;
-      document.getElementById("doneContactButtons").innerHTML = doneHtml;
+      document.getElementById("topContactButtons").innerHTML = html;
+      document.getElementById("doneContactButtons").innerHTML = html;
+      document.getElementById("footerContactButtons").innerHTML = html;
     }
 
     function renderItems() {
@@ -1141,10 +985,6 @@
       document.getElementById("setPhone").value = config.phone;
       document.getElementById("setWhatsapp").value = config.whatsapp;
       document.getElementById("setSnapchat").value = config.snapchat;
-      document.getElementById("setHeaderImage").value = config.headerImage || DEFAULT_HEADER_IMAGE;
-      document.getElementById("setWhiteSheepImage").value = config.whiteSheepImage || DEFAULT_WHITE_SHEEP_IMAGE;
-      document.getElementById("setHeaderStretchX").value = config.headerStretchX ?? 118;
-      document.getElementById("setHeaderStretchY").value = config.headerStretchY ?? 128;
       document.getElementById("setPricingMode").value = config.pricingMode || "market";
       document.getElementById("setPriceHarfiMedium").value = config.priceHarfiMedium;
       document.getElementById("setPriceRamMediumFridge").value = config.priceRamMediumFridge;
@@ -1173,10 +1013,6 @@
         phone,
         whatsapp,
         snapchat,
-        headerImage: document.getElementById("setHeaderImage").value.trim() || DEFAULT_HEADER_IMAGE,
-        whiteSheepImage: document.getElementById("setWhiteSheepImage").value.trim() || DEFAULT_WHITE_SHEEP_IMAGE,
-        headerStretchX: Math.min(160, Math.max(100, Number(document.getElementById("setHeaderStretchX").value) || 118)),
-        headerStretchY: Math.min(180, Math.max(100, Number(document.getElementById("setHeaderStretchY").value) || 128)),
         pricingMode: document.getElementById("setPricingMode").value,
         priceHarfiMedium: document.getElementById("setPriceHarfiMedium").value.trim() || "حسب سعر اليوم",
         priceRamMediumFridge: document.getElementById("setPriceRamMediumFridge").value.trim() || "حسب سعر اليوم",
@@ -1186,13 +1022,11 @@
       };
       localStorage.setItem("marah_athab_config", JSON.stringify(config));
       closeSettings();
-      applyHeaderAndMediaStyle();
       renderItems();
       renderContactButtons();
     }
 
     syncOwnerButtonVisibility();
-    applyHeaderAndMediaStyle();
     renderItems();
     renderContactButtons();
   </script>
