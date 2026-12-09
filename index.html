@@ -1,1103 +1,613 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#1e3d2f" />
-<title>مراح الأثب للذبائح — ذبائح طازجة وتوصيل سريع</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<style>
-:root {
---bg-main: #f5f4ef;
---bg-card: #ffffff;
---bg-soft: #eceae2;
---bg-input: #faf9f6;
---text-main: #1b241f;
---text-muted: #5d6862;
---primary: #1e3d2f;
---primary-dark: #13281f;
---primary-soft: rgba(30, 61, 47, 0.1);
---accent: #a8792b;
---accent-soft: rgba(168, 121, 43, 0.14);
---border: #dcd8cc;
---success: #157347;
---danger: #b91c1c;
---shadow: 0 8px 24px rgba(19, 40, 31, 0.07);
---radius: 16px;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراح الأثب للذبائح | الحري البلدي</title>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d4a373;
+      --bg: #f6f7f4;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #e4e7eb;
+    }
 
-body.dark {
---bg-main: #0f1512;
---bg-card: #17201c;
---bg-soft: #1f2b25;
---bg-input: #111815;
---text-main: #eef3f0;
---text-muted: #9aa8a0;
---primary: #2d6a4f;
---primary-dark: #1d4734;
---primary-soft: rgba(45, 106, 79, 0.2);
---accent: #d4a343;
---accent-soft: rgba(212, 163, 67, 0.16);
---border: #293831;
---shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
-}
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
 
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-body {
-font-family: 'Cairo', sans-serif;
-background-color: var(--bg-main);
-color: var(--text-main);
-line-height: 1.65;
-transition: background-color 0.25s ease, color 0.25s ease;
-min-height: 100vh;
-}
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 20px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
 
-.topbar {
-position: sticky;
-top: 0;
-z-index: 40;
-background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-color: #fff;
-padding: 13px 20px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 12px;
-box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
-}
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-.brand {
-display: flex;
-align-items: center;
-gap: 12px;
-text-align: right;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-.brand-mark {
-width: 48px;
-height: 48px;
-border-radius: 14px;
-background: rgba(255, 255, 255, 0.12);
-border: 1.5px solid rgba(243, 198, 105, 0.55);
-display: grid;
-place-items: center;
-font-weight: 800;
-color: #f7d079;
-font-size: 1.15rem;
-flex-shrink: 0;
-}
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+    }
 
-.brand-title {
-font-size: 1.25rem;
-font-weight: 800;
-line-height: 1.2;
-}
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
 
-.brand-sub {
-font-size: 0.78rem;
-opacity: 0.9;
-}
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: #e6efe9;
+    }
 
-.top-actions {
-display: flex;
-align-items: center;
-gap: 8px;
-flex-wrap: wrap;
-}
+    .settings-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
 
-.btn {
-font-family: inherit;
-font-size: 0.9rem;
-font-weight: 700;
-border: none;
-border-radius: 11px;
-padding: 9px 15px;
-cursor: pointer;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-gap: 7px;
-transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
-}
+    .container {
+      max-width: 720px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+      display: grid;
+      gap: 18px;
+    }
 
-.btn:active {
-transform: scale(0.98);
-}
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
 
-.btn-primary {
-background: var(--primary);
-color: #fff;
-}
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-.btn-primary:hover {
-background: var(--primary-dark);
-}
+    .badge {
+      background: #e9f5ee;
+      color: var(--primary);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
 
-.btn-accent {
-background: var(--accent);
-color: #fff;
-}
+    .sizes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
 
-.btn-accent:hover {
-filter: brightness(1.06);
-}
+    .size-option {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #fff;
+    }
 
-.btn-whatsapp {
-background: #15803d;
-color: #fff;
-}
+    .size-option.active {
+      border-color: var(--primary);
+      background: #f2f9f5;
+    }
 
-.btn-whatsapp:hover {
-background: #166534;
-}
+    .size-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
 
-.btn-soft {
-background: var(--bg-soft);
-color: var(--text-main);
-border: 1px solid var(--border);
-}
+    .size-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
 
-.btn-soft:hover {
-border-color: var(--primary);
-}
+    .size-price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
 
-.btn-sm {
-padding: 5px 10px;
-font-size: 0.79rem;
-border-radius: 8px;
-}
+    .label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
 
-.btn-danger-sm {
-background: rgba(185, 28, 28, 0.12);
-color: var(--danger);
-border: 1px solid rgba(185, 28, 28, 0.25);
-padding: 5px 10px;
-font-size: 0.8rem;
-border-radius: 8px;
-}
+    .cuts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
 
-.icon-btn {
-width: 40px;
-height: 40px;
-border-radius: 11px;
-border: 1px solid rgba(255, 255, 255, 0.24);
-background: rgba(255, 255, 255, 0.12);
-color: #fff;
-display: grid;
-place-items: center;
-cursor: pointer;
-}
+    .cut-chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
 
-.container {
-max-width: 1140px;
-margin: 0 auto;
-padding: 20px 16px 56px;
-display: flex;
-flex-direction: column;
-gap: 20px;
-}
+    .cut-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-.hero {
-background: linear-gradient(135deg, rgba(30, 61, 47, 0.96), rgba(19, 40, 31, 0.98));
-color: #fff;
-border-radius: var(--radius);
-padding: 24px 22px;
-border: 1px solid rgba(212, 163, 67, 0.35);
-box-shadow: var(--shadow);
-display: flex;
-align-items: center;
-justify-content: space-between;
-flex-wrap: wrap;
-gap: 16px;
-}
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
 
-.hero h1 {
-font-size: 1.5rem;
-font-weight: 800;
-color: #f7d079;
-margin-bottom: 6px;
-}
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-.hero p {
-font-size: 0.92rem;
-color: #e6efe9;
-max-width: 660px;
-}
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8f9fa;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-.hero-badges {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-margin-top: 12px;
-}
+    .qty-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
 
-.pill {
-background: rgba(255, 255, 255, 0.12);
-border: 1px solid rgba(255, 255, 255, 0.2);
-padding: 4px 12px;
-border-radius: 999px;
-font-size: 0.78rem;
-font-weight: 700;
-}
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
 
-.section-header {
-display: flex;
-align-items: center;
-justify-content: space-between;
-flex-wrap: wrap;
-gap: 10px;
-margin-bottom: 12px;
-}
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
 
-.section-title {
-font-size: 1.15rem;
-font-weight: 800;
-color: var(--text-main);
-}
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
 
-.filter-bar {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-}
+    .summary-box {
+      background: #f9fbf9;
+      border: 1px dashed #b7d4c3;
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.93rem;
+    }
 
-.filter-chip {
-font-family: inherit;
-font-size: 0.84rem;
-font-weight: 700;
-padding: 6px 14px;
-border-radius: 999px;
-border: 1px solid var(--border);
-background: var(--bg-card);
-color: var(--text-main);
-cursor: pointer;
-}
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+    }
 
-.filter-chip.active {
-background: var(--primary);
-color: #fff;
-border-color: var(--primary);
-}
+    .summary-total {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
 
-.products-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-gap: 14px;
-}
+    .submit-btn {
+      width: 100%;
+      background: #1f8b4c;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
 
-.product-card {
-background: var(--bg-card);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-padding: 16px;
-box-shadow: var(--shadow);
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-gap: 12px;
-}
+    .submit-btn:hover {
+      background: #18723d;
+    }
 
-.product-top {
-display: flex;
-align-items: flex-start;
-justify-content: space-between;
-gap: 8px;
-}
+    /* لوحة الإعدادات */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
 
-.product-cat {
-font-size: 0.75rem;
-font-weight: 700;
-color: var(--accent);
-background: var(--accent-soft);
-padding: 2px 9px;
-border-radius: 999px;
-display: inline-block;
-margin-bottom: 5px;
-}
+    .modal-backdrop.open {
+      display: grid;
+    }
 
-.product-name {
-font-size: 1.05rem;
-font-weight: 800;
-}
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
 
-.product-desc {
-font-size: 0.84rem;
-color: var(--text-muted);
-margin-top: 4px;
-}
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
 
-.product-price {
-font-size: 1.15rem;
-font-weight: 800;
-color: var(--primary);
-white-space: nowrap;
-}
+    .btn-secondary {
+      background: #eef1f4;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
 
-.card-manage-row {
-display: flex;
-gap: 6px;
-margin-top: 6px;
-}
-
-.options-box {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 8px;
-}
-
-label {
-display: block;
-font-size: 0.78rem;
-font-weight: 700;
-color: var(--text-muted);
-margin-bottom: 4px;
-}
-
-input, select, textarea {
-width: 100%;
-font-family: inherit;
-font-size: 0.88rem;
-background: var(--bg-input);
-color: var(--text-main);
-border: 1px solid var(--border);
-border-radius: 10px;
-padding: 8px 10px;
-outline: none;
-}
-
-input:focus, select:focus, textarea:focus {
-border-color: var(--primary);
-}
-
-.checkout-layout {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-gap: 16px;
-}
-
-.card {
-background: var(--bg-card);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-padding: 18px;
-box-shadow: var(--shadow);
-}
-
-.cart-item {
-border: 1px solid var(--border);
-background: var(--bg-soft);
-border-radius: 12px;
-padding: 11px 12px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 10px;
-margin-bottom: 10px;
-}
-
-.cart-item-title {
-font-weight: 800;
-font-size: 0.92rem;
-}
-
-.cart-item-meta {
-font-size: 0.78rem;
-color: var(--text-muted);
-}
-
-.cart-item-price {
-font-weight: 800;
-color: var(--primary);
-font-size: 0.92rem;
-text-align: left;
-}
-
-.total-row {
-display: flex;
-align-items: center;
-justify-content: space-between;
-padding-top: 12px;
-margin-top: 8px;
-border-top: 1px solid var(--border);
-font-size: 1.08rem;
-font-weight: 800;
-}
-
-.form-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-gap: 10px;
-}
-
-.history-item {
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 12px;
-background: var(--bg-soft);
-margin-bottom: 10px;
-font-size: 0.85rem;
-}
-
-.empty {
-text-align: center;
-color: var(--text-muted);
-padding: 18px;
-font-size: 0.88rem;
-}
-
-.toast {
-position: fixed;
-bottom: 20px;
-left: 50%;
-transform: translateX(-50%) translateY(16px);
-background: var(--primary-dark);
-color: #fff;
-padding: 10px 18px;
-border-radius: 11px;
-font-weight: 700;
-font-size: 0.88rem;
-opacity: 0;
-pointer-events: none;
-transition: all 0.2s ease;
-z-index: 80;
-}
-
-.toast.show {
-opacity: 1;
-transform: translateX(-50%) translateY(0);
-}
-</style>
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-<header class="topbar">
-<div class="brand">
-<div class="brand-mark">م</div>
-<div>
-<div class="brand-title">مراح الأثب للذبائح</div>
-<div class="brand-sub">ذبائح مختارة بعناية • تقطيع حسب الرغبة • توصيل سريع</div>
-</div>
-</div>
-
-<div class="top-actions">
-<button type="button" class="btn btn-soft" id="manageToggleBtn" style="padding:7px 12px;font-size:0.82rem;">إدارة الذبائح والأسعار</button>
-<button type="button" class="btn btn-soft" id="settingsToggleBtn" style="padding:7px 12px;font-size:0.82rem;">إعدادات المتجر</button>
-<button type="button" class="icon-btn" id="themeBtn" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع">🌙</button>
-</div>
-</header>
-
-<main class="container">
-
-<section class="hero">
-<div>
-<h1>مراح الأثب للذبائح</h1>
-<p>
-نوفر لكم أجود أنواع الذبائح الطازجة والمنتقاة بعناية، مع إمكانية تحديد نوع التقطيع والتغليف والموعد المناسب للتوصيل وإرسال الطلب مباشرة عبر واتساب.
-</p>
-<div class="hero-badges">
-<span class="pill">ذبح وتجهيز نظيف</span>
-<span class="pill">تقطيع ثلاجة / مفطح / أرباع</span>
-<span class="pill">حجز وتأكيد فوري عبر واتساب</span>
-</div>
-</div>
-<div style="text-align:left;">
-<div style="font-size:0.8rem;opacity:0.85;">العناصر في السلة</div>
-<div id="heroCartCount" style="font-size:1.7rem;font-weight:800;color:#f7d079;">0</div>
-</div>
-</section>
-
-<section class="card" id="manageCard" style="display:none;">
-<div class="section-header">
-<h2 class="section-title" id="manageFormTitle">إضافة ذبيحة جديدة</h2>
-<div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button type="button" class="btn btn-soft btn-sm" id="resetDefaultProductsBtn">استعادة القائمة الافتراضية</button>
-<button type="button" class="btn btn-soft btn-sm" id="closeManageBtn">إغلاق</button>
-</div>
-</div>
-<form id="productForm">
-<input type="hidden" id="editProductId" />
-<div class="form-grid">
-<div>
-<label for="prodNameInput">اسم الذبيحة أو الصنف</label>
-<input type="text" id="prodNameInput" placeholder="مثال: خروف نعيمي جذع" required />
-</div>
-<div>
-<label for="prodCategoryInput">الفئة</label>
-<select id="prodCategoryInput">
-<option value="نعيمي">نعيمي</option>
-<option value="حري">حري</option>
-<option value="تيوس وهرفي">تيوس وهرفي</option>
-</select>
-</div>
-<div>
-<label for="prodPriceInput">السعر (ر.س)</label>
-<input type="number" id="prodPriceInput" min="1" step="1" placeholder="1500" required />
-</div>
-<div>
-<label for="prodDescInput">وصف مختصر</label>
-<input type="text" id="prodDescInput" placeholder="مثال: لحم طري وتقطيع حسب الرغبة" />
-</div>
-</div>
-<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-<button type="submit" class="btn btn-primary" id="saveProductBtn">حفظ الصنف</button>
-<button type="button" class="btn btn-soft" id="cancelEditBtn" style="display:none;">إلغاء التعديل</button>
-</div>
-</form>
-</section>
-
-<section class="card" id="settingsCard" style="display:none;">
-<div class="section-header">
-<h2 class="section-title">إعدادات مراح الأثب</h2>
-<button type="button" class="btn btn-soft btn-sm" id="closeSettingsBtn">إغلاق</button>
-</div>
-<div class="form-grid">
-<div>
-<label for="shopWhatsappInput">رقم واتساب لاستقبال الطلبات (بصيغة دولية بدون +)</label>
-<input type="text" id="shopWhatsappInput" placeholder="مثال: 966500000000" />
-</div>
-<div>
-<label for="shopCityInput">المنطقة / الفرع الرئيسي</label>
-<input type="text" id="shopCityInput" placeholder="مثال: مراح الأثب" />
-</div>
-<div>
-<label for="deliveryFeeInput">رسوم التوصيل (ر.س)</label>
-<input type="number" id="deliveryFeeInput" min="0" step="1" />
-</div>
-</div>
-<div style="margin-top:12px;">
-<button type="button" class="btn btn-primary" id="saveSettingsBtn">حفظ الإعدادات</button>
-</div>
-</section>
-
-<section>
-<div class="section-header">
-<h2 class="section-title">قائمة الذبائح المتوفرة</h2>
-<div class="filter-bar" id="filterBar">
-<button type="button" class="filter-chip active" data-cat="الكل">الكل</button>
-<button type="button" class="filter-chip" data-cat="نعيمي">نعيمي</button>
-<button type="button" class="filter-chip" data-cat="حري">حري</button>
-<button type="button" class="filter-chip" data-cat="تيوس وهرفي">تيوس وهرفي</button>
-</div>
-</div>
-<div class="products-grid" id="productsGrid"></div>
-</section>
-
-<section class="checkout-layout">
-<div class="card">
-<h2 class="section-title" style="margin-bottom:12px;">سلة الطلبات</h2>
-<div id="cartItemsContainer"></div>
-<div class="total-row">
-<span>الإجمالي شامل التوصيل:</span>
-<span id="cartGrandTotal" style="color:var(--primary);">0 ر.س</span>
-</div>
-<div style="margin-top:10px;font-size:0.8rem;color:var(--text-muted);" id="deliveryFeeNote"></div>
-</div>
-
-<div class="card">
-<h2 class="section-title" style="margin-bottom:12px;">بيانات التوصيل وإرسال الطلب</h2>
-<form id="orderForm">
-<div class="form-grid">
-<div>
-<label for="customerName">اسم العميل</label>
-<input type="text" id="customerName" placeholder="الاسم الكامل" required />
-</div>
-<div>
-<label for="customerPhone">رقم الجوال</label>
-<input type="tel" id="customerPhone" placeholder="05xxxxxxxx" required />
-</div>
-<div>
-<label for="deliveryTime">موعد التوصيل المفضل</label>
-<select id="deliveryTime">
-<option value="أقرب وقت متاح">أقرب وقت متاح</option>
-<option value="اليوم — فترة الصباح">اليوم — فترة الصباح</option>
-<option value="اليوم — فترة المساء">اليوم — فترة المساء</option>
-<option value="غداً — صباحاً">غداً — صباحاً</option>
-<option value="غداً — مساءً">غداً — مساءً</option>
-</select>
-</div>
-<div>
-<label for="customerAddress">الحي / موقع التوصيل</label>
-<input type="text" id="customerAddress" placeholder="اكتب الحي أو الوصف..." required />
-</div>
-</div>
-
-<div style="margin-top:10px;">
-<label for="orderNotes">ملاحظات إضافية (الكرشة والمصارين، الكبد، طريقة التغليف...)</label>
-<textarea id="orderNotes" rows="2" placeholder="اختياري..."></textarea>
-</div>
-
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
-<button type="submit" class="btn btn-whatsapp" style="flex:1;min-width:180px;">
-إرسال الطلب عبر واتساب وحفظه
-</button>
-<button type="button" class="btn btn-soft" id="clearCartBtn">تفريغ السلة</button>
-</div>
-</form>
-</div>
-</section>
-
-<section class="card">
-<h2 class="section-title" style="margin-bottom:12px;">سجل الطلبات المحفوظة على هذا الجهاز</h2>
-<div id="ordersHistoryContainer"></div>
-</section>
-
-</main>
-
-<div class="toast" id="toastBox"></div>
-
-<script>
-const DATA_KEY = 'marah_alathab_store_v2';
-const THEME_KEY = 'marah_alathab_theme';
-
-const DEFAULT_PRODUCTS = [
-{
-id: 'naimi-jadha',
-category: 'نعيمي',
-name: 'خروف نعيمي جذع وسط',
-desc: 'مختار بعناية، لحم طري ومناسب للمناسبات والولائم.',
-price: 1650
-},
-{
-id: 'naimi-hari',
-category: 'نعيمي',
-name: 'خروف نعيمي هرفي مميز',
-desc: 'صغير السن، لحم خفيف ونكهة مميزة للطبخ اليومي.',
-price: 1350
-},
-{
-id: 'harri-jadha',
-category: 'حري',
-name: 'خروف حري بلدي جذع',
-desc: 'تربية طيبة، قوام متوازن وتقطيع نظيف حسب الطلب.',
-price: 1580
-},
-{
-id: 'harri-ruba',
-category: 'حري',
-name: 'ربع ذبيحة حري طازج',
-desc: 'مناسب للعوائل الصغيرة، مغلف وجاهز للطبخ أو التجميد.',
-price: 420
-},
-{
-id: 'teys-baladi',
-category: 'تيوس وهرفي',
-name: 'تيس عارضي / بلدي مختار',
-desc: 'لحم صافي ومطلوب للمندي والمظبي والولائم.',
-price: 1480
-},
-{
-id: 'hashi-quarter',
-category: 'تيوس وهرفي',
-name: 'ربع حاشي صغير طازج',
-desc: 'لحم حاشي فتّي بتقطيع ثلاجة أو أوصال حسب الرغبة.',
-price: 690
-}
- ];
-
-const CUT_OPTIONS = ['تقطيع ثلاجة', 'مفطح / كامل', 'أرباع', 'أوصال وإيدام'];
-const PACK_OPTIONS = ['أكياس مرتبة', 'أطباق مغلفة', 'مع الرأس والكبد والكرشة'];
-
-let storeState = {
-settings: {
-whatsapp: '966500000000',
-city: 'مراح الأثب',
-deliveryFee: 50
-},
-products: DEFAULT_PRODUCTS.map(p => ({ ...p })),
-cart: [],
-orders: []
-};
-
-let activeCategory = 'الكل';
-
-function showToast(msg) {
-const box = document.getElementById('toastBox');
-box.textContent = msg;
-box.classList.add('show');
-clearTimeout(showToast._t);
-showToast._t = setTimeout(() => box.classList.remove('show'), 2500);
-}
-
-function loadStore() {
-try {
-const raw = localStorage.getItem(DATA_KEY);
-if (raw) {
-const parsed = JSON.parse(raw);
-storeState.settings = { ...storeState.settings, ...(parsed.settings || {}) };
-storeState.products = Array.isArray(parsed.products) && parsed.products.length > 0
-? parsed.products
-: DEFAULT_PRODUCTS.map(p => ({ ...p }));
-storeState.cart = Array.isArray(parsed.cart) ? parsed.cart : [];
-storeState.orders = Array.isArray(parsed.orders) ? parsed.orders : [];
-}
-} catch (e) {
-console.error(e);
-}
-}
-
-function saveStore() {
-try {
-localStorage.setItem(DATA_KEY, JSON.stringify(storeState));
-} catch (e) {
-console.error(e);
-}
-}
-
-function applyTheme(theme) {
-const dark = theme === 'dark';
-document.body.classList.toggle('dark', dark);
-localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
-document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
-}
-
-document.getElementById('themeBtn').addEventListener('click', () => {
-applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
-});
-
-function escapeHtml(str) {
-const d = document.createElement('div');
-d.textContent = String(str ?? '');
-return d.innerHTML;
-}
-
-function resetProductForm() {
-document.getElementById('editProductId').value = '';
-document.getElementById('prodNameInput').value = '';
-document.getElementById('prodCategoryInput').value = 'نعيمي';
-document.getElementById('prodPriceInput').value = '';
-document.getElementById('prodDescInput').value = '';
-document.getElementById('manageFormTitle').textContent = 'إضافة ذبيحة جديدة';
-document.getElementById('saveProductBtn').textContent = 'حفظ الصنف';
-document.getElementById('cancelEditBtn').style.display = 'none';
-}
-
-document.getElementById('manageToggleBtn').addEventListener('click', () => {
-const card = document.getElementById('manageCard');
-const open = card.style.display !== 'block';
-card.style.display = open ? 'block' : 'none';
-if (open) resetProductForm();
-});
-
-document.getElementById('closeManageBtn').addEventListener('click', () => {
-document.getElementById('manageCard').style.display = 'none';
-resetProductForm();
-});
-
-document.getElementById('cancelEditBtn').addEventListener('click', resetProductForm);
-
-document.getElementById('resetDefaultProductsBtn').addEventListener('click', () => {
-storeState.products = DEFAULT_PRODUCTS.map(p => ({ ...p }));
-saveStore();
-resetProductForm();
-renderProducts();
-showToast('تمت استعادة قائمة الذبائح الافتراضية');
-});
-
-document.getElementById('productForm').addEventListener('submit', (e) => {
-e.preventDefault();
-const editId = document.getElementById('editProductId').value.trim();
-const name = document.getElementById('prodNameInput').value.trim();
-const category = document.getElementById('prodCategoryInput').value;
-const price = Math.max(1, parseFloat(document.getElementById('prodPriceInput').value) || 0);
-const desc = document.getElementById('prodDescInput').value.trim() || 'ذبيحة طازجة وتجهيز مرتب حسب الطلب.';
-
-if (!name || !price) {
-showToast('أدخل اسم الذبيحة والسعر');
-return;
-}
-
-if (editId) {
-const target = storeState.products.find(p => p.id === editId);
-if (target) {
-target.name = name;
-target.category = category;
-target.price = price;
-target.desc = desc;
-showToast('تم تحديث بيانات الذبيحة');
-}
-} else {
-storeState.products.unshift({
-id: 'prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-name,
-category,
-price,
-desc
-});
-showToast('تمت إضافة الذبيحة للقائمة');
-}
-
-saveStore();
-resetProductForm();
-renderProducts();
-});
-
-function renderSettingsInputs() {
-document.getElementById('shopWhatsappInput').value = storeState.settings.whatsapp;
-document.getElementById('shopCityInput').value = storeState.settings.city;
-document.getElementById('deliveryFeeInput').value = storeState.settings.deliveryFee;
-document.getElementById('deliveryFeeNote').textContent =
-رسوم التوصيل الحالية: ${storeState.settings.deliveryFee} ر.س • الفرع: ${storeState.settings.city};
-}
-
-document.getElementById('settingsToggleBtn').addEventListener('click', () => {
-const card = document.getElementById('settingsCard');
-const open = card.style.display !== 'block';
-card.style.display = open ? 'block' : 'none';
-if (open) renderSettingsInputs();
-});
-
-document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-document.getElementById('settingsCard').style.display = 'none';
-});
-
-document.getElementById('saveSettingsBtn').addEventListener('click', () => {
-const wa = document.getElementById('shopWhatsappInput').value.replace(/\D/g, '');
-const city = document.getElementById('shopCityInput').value.trim() || 'مراح الأثب';
-const fee = Math.max(0, parseFloat(document.getElementById('deliveryFeeInput').value) || 0);
-if (wa.length < 8) {
-showToast('أدخل رقم واتساب صحيحاً');
-return;
-}
-storeState.settings = { whatsapp: wa, city, deliveryFee: fee };
-saveStore();
-renderSettingsInputs();
-renderCart();
-document.getElementById('settingsCard').style.display = 'none';
-showToast('تم حفظ إعدادات مراح الأثب');
-});
-
-function renderFilters() {
-document.querySelectorAll('.filter-chip').forEach(btn => {
-btn.classList.toggle('active', btn.dataset.cat === activeCategory);
-});
-}
-
-document.getElementById('filterBar').addEventListener('click', (e) => {
-const chip = e.target.closest('.filter-chip');
-if (!chip) return;
-activeCategory = chip.dataset.cat;
-renderFilters();
-renderProducts();
-});
-
-function renderProducts() {
-const grid = document.getElementById('productsGrid');
-const list = activeCategory === 'الكل'
-? storeState.products
-: storeState.products.filter(p => p.category === activeCategory);
-
-if (list.length === 0) {
-grid.innerHTML = <div class="empty"&gt;لا توجد ذبائح في هذا القسم حالياً.&lt;/div>;
-return;
-}
-
-grid.innerHTML = list.map(p => &lt;article class="product-card"&gt; &lt;div&gt; &lt;div class="product-top"&gt; &lt;div&gt; &lt;span class="product-cat"&gt;${escapeHtml(p.category)}</span>
-<div class="product-name">${escapeHtml(p.name)}&lt;/div&gt; &lt;/div&gt; &lt;div class="product-price"&gt;${p.price} ر.س</div>
-</div>
-<p class="product-desc">${escapeHtml(p.desc)}&lt;/p&gt; &lt;div class="card-manage-row"&gt; &lt;button type="button" class="btn btn-soft btn-sm" data-edit-id="${p.id}">تعديل</button>
-<button type="button" class="btn btn-danger-sm" data-del-prod-id="`${p.id}">حذف</button>
-</div>
-</div>
-
-<div>
-<div class="options-box" style="margin-bottom:10px;">
-<div>
-<label for="cut-{p.id}">
-latex
-{CUT_OPTIONS.map(c =&gt; `<option value="
-
-{c}">latex
-{c}&lt;/option>`).join('')} &lt;/select&gt; &lt;/div&gt; &lt;div&gt; &lt;label for="pack-
-
-{p.id}">التغليف</label>
-<select id="pack-{PACK_OPTIONS.map(pk => <option value="${pk}">${pk}&lt;/option>).join('')}
-</select>
-</div>
-</div>
-<button type="button" class="btn btn-primary" style="width:100%;" data-add-id="${p.id}"&gt; إضافة إلى السلة &lt;/button&gt; &lt;/div&gt; &lt;/article&gt;).join('');
-
-grid.querySelectorAll('[data-edit-id]').forEach(btn => {
-btn.addEventListener('click', () => {
-const id = btn.getAttribute('data-edit-id');
-const prod = storeState.products.find(x => x.id === id);
-if (!prod) return;
-document.getElementById('manageCard').style.display = 'block';
-document.getElementById('editProductId').value = prod.id;
-document.getElementById('prodNameInput').value = prod.name;
-document.getElementById('prodCategoryInput').value = prod.category;
-document.getElementById('prodPriceInput').value = prod.price;
-document.getElementById('prodDescInput').value = prod.desc;
-document.getElementById('manageFormTitle').textContent = 'تعديل ذبيحة';
-document.getElementById('saveProductBtn').textContent = 'حفظ التعديل';
-document.getElementById('cancelEditBtn').style.display = 'inline-flex';
-document.getElementById('manageCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-});
-});
-
-grid.querySelectorAll('[data-del-prod-id]').forEach(btn => {
-btn.addEventListener('click', () => {
-const id = btn.getAttribute('data-del-prod-id');
-storeState.products = storeState.products.filter(x => x.id !== id);
-saveStore();
-renderProducts();
-showToast('تم حذف الصنف من القائمة');
-});
-});
-
-grid.querySelectorAll('[data-add-id]').forEach(btn => {
-btn.addEventListener('click', () => {
-const id = btn.getAttribute('data-add-id');
-const prod = storeState.products.find(x => x.id === id);
-if (!prod) return;
-const cut = document.getElementById(cut-${id}).value; const pack = document.getElementById(pack-${id}).value;
-
-const existing = storeState.cart.find(
-item => item.id === prod.id && item.cut === cut && item.pack === pack
-);
-if (existing) {
-existing.qty += 1;
-} else {
-storeState.cart.push({
-uid: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-id: prod.id,
-name: prod.name,
-price: prod.price,
-cut,
-pack,
-qty: 1
-});
-}
-saveStore();
-renderCart();
-showToast(تمت إضافة${prod.name} للسلة`);
-});
-});
-}
-
-function renderCart() {
-const container = document.getElementById('cartItemsContainer');
-const countEl = document.getElementById('heroCartCount');
-const totalEl = document.getElementById('cartGrandTotal');
-
-const totalQty = storeState.cart.reduce((s, i) => s + i.qty, 0);
-const itemsSubtotal = storeState.cart.reduce((s, i) => s + i.price * i.qty, 0);
-const grandTotal = storeState.cart.length > 0 ? itemsSubtotal + Number(storeState.settings.deliveryFee || 0) : 0;
-
-countEl.textContent = String(totalQty);
-totalEl.textContent = ${grandTotal} ر.س`;
-renderSettingsInputs();
-
-if (storeState.cart.length === 0) {
-container.innerHTML = <div class="empty"&gt;السلة فارغة حالياً — اختر ذبيحة من القائمة أعلاه.&lt;/div>;
-return;
-}
-
-container.innerHTML = storeState.cart.map(item => &lt;div class="cart-item"&gt; &lt;div&gt; &lt;div class="cart-item-title"&gt;${escapeHtml(item.name)} × {escapeHtml(item.cut)} • {item.price * item.qty} ر.س</div>
-<button type="button" class="btn btn-danger-sm" data-remove-uid="${item.uid}"&gt;حذف&lt;/button&gt; &lt;/div&gt; &lt;/div&gt;).join('');
-
-container.querySelectorAll('[data-remove-uid]').forEach(btn => {
-btn.addEventListener('click', () => {
-const uid = btn.getAttribute('data-remove-uid');
-storeState.cart = storeState.cart.filter(i => i.uid !== uid);
-saveStore();
-renderCart();
-});
-});
-}
-
-document.getElementById('clearCartBtn').addEventListener('click', () => {
-if (storeState.cart.length === 0) return;
-storeState.cart = [];
-saveStore();
-renderCart();
-showToast('تم تفريغ السلة');
-});
-
-function renderOrdersHistory() {
-const container = document.getElementById('ordersHistoryContainer');
-if (storeState.orders.length === 0) {
-container.innerHTML = <div class="empty"&gt;لا توجد طلبات مسجلة حتى الآن.&lt;/div>;
-return;
-}
-
-container.innerHTML = storeState.orders.slice(0, 10).map(ord => &lt;div class="history-item"&gt; &lt;div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;"&gt; &lt;strong&gt;طلب #${escapeHtml(ord.code)} — {ord.total} ر.س</span>
-</div>
-<div style="color:var(--text-muted);font-size:0.8rem;">
-{escapeHtml(ord.deliveryTime)} • العنوان: {escapeHtml(ord.summaryText)}</div>
-</div>
-`).join('');
-}
-
-document.getElementById('orderForm').addEventListener('submit', (e) => {
-e.preventDefault();
-if (storeState.cart.length === 0) {
-showToast('أضف ذبيحة إلى السلة أولاً');
-return;
-}
-
-const customerName = document.getElementById('customerName').value.trim();
-const customerPhone = document.getElementById('customerPhone').value.trim();
-const deliveryTime = document.getElementById('deliveryTime').value;
-const address = document.getElementById('customerAddress').value.trim();
-const notes = document.getElementById('orderNotes').value.trim();
-
-const subtotal = storeState.cart.reduce((s, i) => s + i.price * i.qty, 0);
-const fee = Number(storeState.settings.deliveryFee || 0);
-const total = subtotal + fee;
-const code = String(Math.floor(1000 + Math.random() * 9000));
-const summaryText = storeState.cart
-.map(i => ${i.name} (${i.qty}) — ${i.cut} / ${i.pack})
-.join(' | ');
-
-const orderRecord = {
-id: 'ord_' + Date.now(),
-code,
-customerName,
-customerPhone,
-deliveryTime,
-address,
-notes,
-summaryText,
-total,
-date: new Date().toLocaleString('ar-SA')
-};
-
-storeState.orders.unshift(orderRecord);
-storeState.cart = [];
-saveStore();
-renderCart();
-renderOrdersHistory();
-e.target.reset();
-
-const lines = [
-🥩 *طلب جديد — مراح الأثب للذبائح*,
-🔢 *رقم الطلب:* #${code},👤 العميل:${customerName},
-📞 *الجوال:* ${customerPhone},📍 الفرع/المنطقة:${storeState.settings.city},
-🏠 *العنوان:* ${address},⏰ موعد التوصيل:${deliveryTime},
-──────────────,
-*الأصناف:*,
-...orderRecord.summaryText.split(' | ').map(x => • ${x}),──────────────,🚚 التوصيل:${fee} ر.س,
-💰 *الإجمالي:* *${total} ر.س*]; if (notes) lines.push(📝 ملاحظات:${notes});
-
-const waUrl = https://wa.me/${storeState.settings.whatsapp}?text=${encodeURIComponent(lines.join('\n'))};
-window.open(waUrl, '_blank', 'noopener,noreferrer');
-showToast('تم حفظ الطلب وفتح واتساب');
-});
-
-loadStore();
-applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-renderSettingsInputs();
-renderFilters();
-renderProducts();
-renderCart();
-renderOrdersHistory();
-</script>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">م</div>
+        <div>
+          <h1>مراح الأثب للذبائح</h1>
+          <p>حري بلدي فاخر • ذبح وتجهيز حسب رغبتك</p>
+        </div>
+      </div>
+      <button class="settings-btn" onclick="openSettings()">إعدادات المتجر</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- قسم اختيار الذبيحة -->
+    <section class="card">
+      <h2 class="card-title">
+        <span>اختر حجم الحري</span>
+        <span class="badge">صنف واحد مختار بعناية</span>
+      </h2>
+
+      <div class="sizes-grid" id="sizesContainer"></div>
+
+      <label class="label">طريقة التقطيع والتجهيز</label>
+      <div class="cuts-grid" id="cutsContainer">
+        <button type="button" class="cut-chip active" data-cut="ثلاجة">ثلاجة</button>
+        <button type="button" class="cut-chip" data-cut="مفطح">مفطح</button>
+        <button type="button" class="cut-chip" data-cut="أرباع">أرباع</button>
+        <button type="button" class="cut-chip" data-cut="أنصاف">أنصاف</button>
+      </div>
+
+      <label class="label">الرأس والمقاديم</label>
+      <div class="cuts-grid" id="headContainer">
+        <button type="button" class="cut-chip active" data-head="مع الرأس والمقاديم">مع الرأس والمقاديم</button>
+        <button type="button" class="cut-chip" data-head="بدون رأس ومقاديم">بدون رأس ومقاديم</button>
+      </div>
+
+      <div class="qty-row">
+        <span class="label" style="margin:0;">العدد المطلوب</span>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-value" id="qtyDisplay">1</span>
+          <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- بيانات العميل وملخص الطلب -->
+    <section class="card">
+      <h2 class="card-title">بيانات التوصيل وإرسال الطلب</h2>
+
+      <div class="form-grid">
+        <div>
+          <label class="label" for="customerName">الاسم</label>
+          <input type="text" id="customerName" placeholder="اكتب اسمك الكريم" />
+        </div>
+
+        <div>
+          <label class="label" for="customerPhone">رقم الجوال</label>
+          <input type="tel" id="customerPhone" placeholder="05xxxxxxxx" />
+        </div>
+
+        <div>
+          <label class="label" for="customerLocation">الحي أو موقع التوصيل</label>
+          <input type="text" id="customerLocation" placeholder="مثال: أبها - حي المنسك أو رابط الموقع" />
+        </div>
+
+        <div>
+          <label class="label" for="customerNotes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="customerNotes" rows="2" placeholder="وقت التوصيل المفضل أو أي تفاصيل للتجهيز"></textarea>
+        </div>
+      </div>
+
+      <div class="summary-box" style="margin-top: 16px;">
+        <div class="summary-row">
+          <span>الصنف المختار:</span>
+          <strong id="summaryItem">هرفي حري وسط × 1</strong>
+        </div>
+        <div class="summary-row">
+          <span>التجهيز:</span>
+          <span id="summaryCut">ثلاجة • مع الرأس والمقاديم</span>
+        </div>
+        <div class="summary-row">
+          <span>رسوم التوصيل:</span>
+          <span id="summaryDelivery">0 ر.س</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>الإجمالي النهائي:</span>
+          <span id="summaryTotal">1250 ر.س</span>
+        </div>
+      </div>
+
+      <button type="button" class="submit-btn" onclick="sendWhatsAppOrder()">
+        إرسال الطلب عبر واتساب
+      </button>
+    </section>
+  </main>
+
+  <!-- نافذة إعدادات المتجر -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h3 style="margin:0; color:var(--primary);">إعدادات المتجر والأسعار</h3>
+
+      <div>
+        <label class="label">رقم الواتساب (مع مفتاح الدولة بدون +)</label>
+        <input type="text" id="setWhatsapp" placeholder="9665xxxxxxxx" />
+      </div>
+
+      <div>
+        <label class="label">سعر هرفي حري وسط (ر.س)</label>
+        <input type="number" id="setPriceMedium" />
+      </div>
+
+      <div>
+        <label class="label">سعر هرفي حري كبير (ر.س)</label>
+        <input type="number" id="setPriceLarge" />
+      </div>
+
+      <div>
+        <label class="label">رسوم التوصيل (ر.س)</label>
+        <input type="number" id="setDelivery" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeSettings()">إلغاء</button>
+        <button type="button" class="btn-primary" onclick="saveSettings()">حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      whatsapp: "966500000000",
+      priceMedium: 1250,
+      priceLarge: 1550,
+      delivery: 0
+    };
+
+    let config = JSON.parse(localStorage.getItem("marah_athab_config")) || defaultConfig;
+
+    let state = {
+      size: "medium",
+      cut: "ثلاجة",
+      head: "مع الرأس والمقاديم",
+      qty: 1
+    };
+
+    function renderSizes() {
+      const container = document.getElementById("sizesContainer");
+      const options = [
+        {
+          id: "medium",
+          name: "هرفي حري وسط",
+          desc: "مناسب للعائلة والمناسبات الخفيفة",
+          price: config.priceMedium
+        },
+        {
+          id: "large",
+          name: "هرفي حري كبير (جذع)",
+          desc: "مناسب للعزايم والولائم الكبيرة",
+          price: config.priceLarge
+        }
+      ];
+
+      container.innerHTML = options.map(opt => `
+        <div class="size-option ${state.size === opt.id ? "active" : ""}" onclick="selectSize('${opt.id}')">
+          <div class="size-name">${opt.name}</div>
+          <div class="size-desc">${opt.desc}</div>
+          <div class="size-price">${opt.price} ر.س</div>
+        </div>
+      `).join("");
+
+      updateSummary();
+    }
+
+    function selectSize(sizeId) {
+      state.size = sizeId;
+      renderSizes();
+    }
+
+    document.querySelectorAll("#cutsContainer .cut-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cutsContainer .cut-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.cut = btn.dataset.cut;
+        updateSummary();
+      });
+    });
+
+    document.querySelectorAll("#headContainer .cut-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#headContainer .cut-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.head = btn.dataset.head;
+        updateSummary();
+      });
+    });
+
+    function changeQty(delta) {
+      state.qty = Math.max(1, state.qty + delta);
+      document.getElementById("qtyDisplay").textContent = state.qty;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const unitPrice = state.size === "medium" ? Number(config.priceMedium) : Number(config.priceLarge);
+      const sizeLabel = state.size === "medium" ? "هرفي حري وسط" : "هرفي حري كبير";
+      const delivery = Number(config.delivery) || 0;
+      const total = (unitPrice * state.qty) + delivery;
+
+      document.getElementById("summaryItem").textContent = `${sizeLabel} × ${state.qty}`;
+      document.getElementById("summaryCut").textContent = `${state.cut} • ${state.head}`;
+      document.getElementById("summaryDelivery").textContent = delivery === 0 ? "مجاني" : `${delivery} ر.س`;
+      document.getElementById("summaryTotal").textContent = `${total} ر.س`;
+    }
+
+    function sendWhatsAppOrder() {
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const location = document.getElementById("customerLocation").value.trim();
+      const notes = document.getElementById("customerNotes").value.trim();
+
+      if (!name || !phone || !location) {
+        alert("فضلاً أكمل الاسم ورقم الجوال وموقع التوصيل.");
+        return;
+      }
+
+      const unitPrice = state.size === "medium" ? Number(config.priceMedium) : Number(config.priceLarge);
+      const sizeLabel = state.size === "medium" ? "هرفي حري وسط" : "هرفي حري كبير";
+      const delivery = Number(config.delivery) || 0;
+      const total = (unitPrice * state.qty) + delivery;
+
+      const message =
+        `*طلب جديد - مراح الأثب للذبائح*\n` +
+        `• الصنف: ${sizeLabel}\n` +
+        `• العدد: ${state.qty}\n` +
+        `• التقطيع: ${state.cut}\n` +
+        `• الرأس والمقاديم: ${state.head}\n` +
+        `• الإجمالي: ${total} ر.س\n` +
+        `------------------\n` +
+        `• الاسم: ${name}\n` +
+        `• الجوال: ${phone}\n` +
+        `• الموقع: ${location}` +
+        (notes ? `\n• ملاحظات: ${notes}` : "");
+
+      const url = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    function openSettings() {
+      document.getElementById("setWhatsapp").value = config.whatsapp;
+      document.getElementById("setPriceMedium").value = config.priceMedium;
+      document.getElementById("setPriceLarge").value = config.priceLarge;
+      document.getElementById("setDelivery").value = config.delivery;
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettings() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function saveSettings() {
+      config = {
+        whatsapp: document.getElementById("setWhatsapp").value.trim() || defaultConfig.whatsapp,
+        priceMedium: Number(document.getElementById("setPriceMedium").value) || defaultConfig.priceMedium,
+        priceLarge: Number(document.getElementById("setPriceLarge").value) || defaultConfig.priceLarge,
+        delivery: Number(document.getElementById("setDelivery").value) || 0
+      };
+      localStorage.setItem("marah_athab_config", JSON.stringify(config));
+      closeSettings();
+      renderSizes();
+    }
+
+    renderSizes();
+  </script>
 </body>
 </html>
