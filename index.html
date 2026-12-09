@@ -62,6 +62,8 @@
       font-size: 22px;
       font-weight: bold;
       color: #fff;
+      user-select: none;
+      cursor: pointer;
     }
 
     .brand h1 {
@@ -76,13 +78,18 @@
     }
 
     .settings-btn {
-      background: rgba(255, 255, 255, 0.14);
+      display: none;
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 8px 14px;
       border-radius: 10px;
       cursor: pointer;
       font-size: 0.85rem;
+    }
+
+    .settings-btn.visible {
+      display: inline-block;
     }
 
     .container {
@@ -176,10 +183,10 @@
     .cut-chip {
       border: 1.5px solid var(--border);
       background: #fff;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       transition: 0.2s;
     }
 
@@ -282,7 +289,6 @@
       background: #18723d;
     }
 
-    /* بطاقة تأكيد الطلب والتواصل */
     .order-done-card {
       display: none;
       background: #eef9f2;
@@ -360,7 +366,6 @@
       padding: 6px 0 12px;
     }
 
-    /* لوحة الإعدادات */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -410,6 +415,17 @@
       border-radius: 10px;
       cursor: pointer;
     }
+
+    .error-msg {
+      color: #b42318;
+      font-size: 0.85rem;
+      margin: 0;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -417,13 +433,13 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="logo">م</div>
+        <div class="logo" id="ownerLogo" title="اضغط مطولاً لفتح وضع صاحب المراح">م</div>
         <div>
           <h1>مراح الأثب للذبائح</h1>
           <p>حري بلدي فاخر • ذبح وتجهيز حسب رغبتك</p>
         </div>
       </div>
-      <button class="settings-btn" onclick="openSettings()">إعدادات المتجر</button>
+      <button class="settings-btn" id="ownerSettingsBtn" onclick="openOwnerAuth()">إعدادات المراح</button>
     </div>
   </header>
 
@@ -440,15 +456,15 @@
       <label class="label">طريقة التقطيع والتجهيز</label>
       <div class="cuts-grid" id="cutsContainer">
         <button type="button" class="cut-chip active" data-cut="ثلاجة">ثلاجة</button>
-        <button type="button" class="cut-chip" data-cut="مفطح">مفطح</button>
-        <button type="button" class="cut-chip" data-cut="أرباع">أرباع</button>
-        <button type="button" class="cut-chip" data-cut="أنصاف">أنصاف</button>
+        <button type="button" class="cut-chip" data-cut="فراشة">فراشة</button>
+        <button type="button" class="cut-chip" data-cut="جنوب">جنوب</button>
+        <button type="button" class="cut-chip" data-cut="حضرمي">حضرمي</button>
       </div>
 
       <label class="label">الرأس والمقاديم</label>
       <div class="cuts-grid" id="headContainer">
-        <button type="button" class="cut-chip active" data-head="مع الرأس والمقاديم">مع الرأس والمقاديم</button>
-        <button type="button" class="cut-chip" data-head="بدون رأس ومقاديم">بدون رأس ومقاديم</button>
+        <button type="button" class="cut-chip active" data-head="شلوطة">شلوطة</button>
+        <button type="button" class="cut-chip" data-head="صلخ">صلخ</button>
       </div>
 
       <div class="qty-row">
@@ -494,7 +510,7 @@
         </div>
         <div class="summary-row">
           <span>التجهيز:</span>
-          <span id="summaryCut">ثلاجة • مع الرأس والمقاديم</span>
+          <span id="summaryCut">ثلاجة • شلوطة</span>
         </div>
         <div class="summary-row">
           <span>رسوم التوصيل:</span>
@@ -525,10 +541,27 @@
     </section>
   </main>
 
-  <!-- نافذة إعدادات المتجر -->
+  <!-- نافذة التحقق من صاحب المراح -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h3 style="margin:0; color:var(--primary);">دخول صاحب المراح</h3>
+      <p style="margin:0; font-size:0.88rem; color:var(--muted);">أدخل كلمة المرور الخاصة بصاحب المراح لفتح لوحة التحكم.</p>
+      <div>
+        <label class="label" for="ownerPassInput">كلمة مرور صاحب المراح</label>
+        <input type="password" id="ownerPassInput" placeholder="اكتب كلمة المرور الخاصة بك" onkeydown="if(event.key==='Enter') verifyOwnerPass()" />
+      </div>
+      <p class="error-msg" id="passError">كلمة المرور غير صحيحة، حاول مرة أخرى.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeAuthModal()">إلغاء</button>
+        <button type="button" class="btn-primary" onclick="verifyOwnerPass()">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إعدادات صاحب المراح -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h3 style="margin:0; color:var(--primary);">إعدادات المتجر والتواصل</h3>
+      <h3 style="margin:0; color:var(--primary);">إعدادات صاحب المراح</h3>
 
       <div>
         <label class="label">رقم الجوال للاتصال (مثال: 0500000000)</label>
@@ -547,28 +580,33 @@
 
       <div>
         <label class="label">سعر هرفي حري وسط (ر.س)</label>
-        <input type="number" id="setPriceMedium" />
+        <input type="number" id="setPriceMedium" min="1" />
       </div>
 
       <div>
         <label class="label">سعر هرفي حري كبير (ر.س)</label>
-        <input type="number" id="setPriceLarge" />
+        <input type="number" id="setPriceLarge" min="1" />
       </div>
 
       <div>
         <label class="label">رسوم التوصيل (ر.س)</label>
-        <input type="number" id="setDelivery" />
+        <input type="number" id="setDelivery" min="0" />
       </div>
 
+      <p class="error-msg" id="settingsError">تأكد من إدخال أسعار صحيحة أكبر من صفر.</p>
+
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" onclick="closeSettings()">إلغاء</button>
+        <button type="button" class="btn-secondary" onclick="closeSettings()">إغلاق</button>
         <button type="button" class="btn-primary" onclick="saveSettings()">حفظ التعديلات</button>
       </div>
     </div>
   </div>
 
   <script>
-    // عدّل هذه القيم الافتراضية قبل رفع الملف لتظهر لجميع العملاء مباشرة
+    // غيّر هذه الكلمة السرية إلى كلمة خاصة بك (صاحب المراح) قبل رفع الملف
+    const OWNER_PASS = "marah-athab-owner";
+    const OWNER_HASH_FLAG = "#marah-owner";
+
     const defaultConfig = {
       phone: "0500000000",
       whatsapp: "966500000000",
@@ -583,9 +621,39 @@
     let state = {
       size: "medium",
       cut: "ثلاجة",
-      head: "مع الرأس والمقاديم",
+      head: "شلوطة",
       qty: 1
     };
+
+    function syncOwnerButtonVisibility() {
+      const btn = document.getElementById("ownerSettingsBtn");
+      if (window.location.hash === OWNER_HASH_FLAG) {
+        btn.classList.add("visible");
+      }
+    }
+
+    window.addEventListener("hashchange", syncOwnerButtonVisibility);
+
+    // ضغطة مطولة على شعار "م" لمدة ثانيتين لإظهار زر صاحب المراح
+    let pressTimer = null;
+    const logoEl = document.getElementById("ownerLogo");
+    function startLogoPress() {
+      pressTimer = setTimeout(() => {
+        document.getElementById("ownerSettingsBtn").classList.add("visible");
+        openOwnerAuth();
+      }, 2000);
+    }
+    function cancelLogoPress() {
+      if (pressTimer) {
+        clearTimeout(pressTimer);
+        pressTimer = null;
+      }
+    }
+    logoEl.addEventListener("mousedown", startLogoPress);
+    logoEl.addEventListener("touchstart", startLogoPress, { passive: true });
+    logoEl.addEventListener("mouseup", cancelLogoPress);
+    logoEl.addEventListener("mouseleave", cancelLogoPress);
+    logoEl.addEventListener("touchend", cancelLogoPress);
 
     const phoneIconSVG = `
       <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -711,13 +779,33 @@
         `• الموقع: ${location}` +
         (notes ? `\n• ملاحظات: ${notes}` : "");
 
-      // إظهار بطاقة تأكيد الطلب مع أيقونة الجوال وسناب شات
       const doneCard = document.getElementById("orderDoneCard");
       doneCard.classList.add("show");
       doneCard.scrollIntoView({ behavior: "smooth", block: "center" });
 
       const url = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank");
+    }
+
+    function openOwnerAuth() {
+      document.getElementById("ownerPassInput").value = "";
+      document.getElementById("passError").classList.remove("show");
+      document.getElementById("authModal").classList.add("open");
+      setTimeout(() => document.getElementById("ownerPassInput").focus(), 50);
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+    }
+
+    function verifyOwnerPass() {
+      const enteredPass = document.getElementById("ownerPassInput").value.trim();
+      if (enteredPass === OWNER_PASS) {
+        closeAuthModal();
+        openSettings();
+      } else {
+        document.getElementById("passError").classList.add("show");
+      }
     }
 
     function openSettings() {
@@ -727,6 +815,7 @@
       document.getElementById("setPriceMedium").value = config.priceMedium;
       document.getElementById("setPriceLarge").value = config.priceLarge;
       document.getElementById("setDelivery").value = config.delivery;
+      document.getElementById("settingsError").classList.remove("show");
       document.getElementById("settingsModal").classList.add("open");
     }
 
@@ -735,13 +824,22 @@
     }
 
     function saveSettings() {
+      const priceMedium = Number(document.getElementById("setPriceMedium").value);
+      const priceLarge = Number(document.getElementById("setPriceLarge").value);
+      const delivery = Number(document.getElementById("setDelivery").value);
+
+      if (priceMedium <= 0 || priceLarge <= 0 || Number.isNaN(delivery) || delivery < 0) {
+        document.getElementById("settingsError").classList.add("show");
+        return;
+      }
+
       config = {
         phone: document.getElementById("setPhone").value.trim() || defaultConfig.phone,
         whatsapp: document.getElementById("setWhatsapp").value.trim() || defaultConfig.whatsapp,
         snapchat: document.getElementById("setSnapchat").value.trim() || defaultConfig.snapchat,
-        priceMedium: Number(document.getElementById("setPriceMedium").value) || defaultConfig.priceMedium,
-        priceLarge: Number(document.getElementById("setPriceLarge").value) || defaultConfig.priceLarge,
-        delivery: Number(document.getElementById("setDelivery").value) || 0
+        priceMedium,
+        priceLarge,
+        delivery
       };
       localStorage.setItem("marah_athab_config", JSON.stringify(config));
       closeSettings();
@@ -749,6 +847,7 @@
       renderContactButtons();
     }
 
+    syncOwnerButtonVisibility();
     renderSizes();
     renderContactButtons();
   </script>
