@@ -16,9 +16,9 @@
       --muted: #55625b;
       --border: #e2ddd2;
       --header-image: url("3992.jpg");
-      --header-stretch-x: 112%;
-      --header-stretch-y: 122%;
-      --header-pos-y: 26%;
+      --header-stretch-x: 118%;
+      --header-stretch-y: 128%;
+      --header-pos-y: 28%;
     }
 
     * {
@@ -34,7 +34,6 @@
       line-height: 1.7;
     }
 
-    /* ترويسة بالصورة الممدودة مع طبقة حماية لوضوح النصوص */
     header {
       position: relative;
       overflow: hidden;
@@ -56,7 +55,7 @@
       background-repeat: no-repeat;
       background-position: center var(--header-pos-y);
       background-size: var(--header-stretch-x) var(--header-stretch-y);
-      transform: scale(1.04);
+      transform: scale(1.05);
       z-index: 0;
     }
 
@@ -540,13 +539,11 @@
   </header>
 
   <main class="container">
-    <!-- تواصل مباشر وسريع -->
     <section class="quick-call-banner">
       <p class="quick-call-title">تفضل تتواصل معنا مباشرة؟ اضغط الزر المناسب:</p>
       <div class="contact-buttons" id="topContactButtons"></div>
     </section>
 
-    <!-- الخطوة 1: اختيار الذبيحة والتجهيز -->
     <section class="card">
       <div class="step-header">
         <span class="step-num">1</span>
@@ -583,7 +580,6 @@
       </div>
     </section>
 
-    <!-- الخطوة 2: بيانات العميل وإرسال الطلب -->
     <section class="card">
       <div class="step-header">
         <span class="step-num">2</span>
@@ -636,21 +632,18 @@
       </button>
     </section>
 
-    <!-- يظهر بعد إرسال الطلب مباشرة -->
     <section class="order-done-card" id="orderDoneCard">
       <h3 class="done-title">تم تجهيز طلبك بنجاح</h3>
       <p class="done-sub">للتواصل السريع أو تأكيد سعر اليوم ومتابعة طلبك:</p>
       <div class="contact-buttons" id="doneContactButtons"></div>
     </section>
 
-    <!-- شريط التواصل الدائم أسفل الصفحة -->
     <section class="card footer-contact">
       <p class="label" style="margin-bottom: 12px;">تواصل معنا في أي وقت</p>
       <div class="contact-buttons" id="footerContactButtons"></div>
     </section>
   </main>
 
-  <!-- نافذة التحقق من صاحب المراح -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <h3 style="margin:0; color:var(--primary);">دخول صاحب المراح</h3>
@@ -667,7 +660,6 @@
     </div>
   </div>
 
-  <!-- نافذة إعدادات صاحب المراح -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3 style="margin:0; color:var(--primary);">إعدادات صاحب المراح</h3>
@@ -754,8 +746,8 @@
       whatsapp: "966531349582",
       snapchat: "wt-2e",
       headerImage: DEFAULT_HEADER_IMAGE,
-      headerStretchX: 112,
-      headerStretchY: 122,
+      headerStretchX: 118,
+      headerStretchY: 128,
       pricingMode: "market",
       priceHarfiMedium: "حسب سعر اليوم",
       priceRamMediumFridge: "حسب سعر اليوم",
@@ -806,8 +798,8 @@
 
     function applyHeaderStyle() {
       const img = (config.headerImage || DEFAULT_HEADER_IMAGE).trim();
-      const sx = Math.min(160, Math.max(100, Number(config.headerStretchX) || 112));
-      const sy = Math.min(180, Math.max(100, Number(config.headerStretchY) || 122));
+      const sx = Math.min(160, Math.max(100, Number(config.headerStretchX) || 118));
+      const sy = Math.min(180, Math.max(100, Number(config.headerStretchY) || 128));
       document.documentElement.style.setProperty(
         "--header-image",
         img ? `url("${img.replace(/"/g, "")}")` : "none"
@@ -1033,8 +1025,8 @@
       document.getElementById("setWhatsapp").value = config.whatsapp;
       document.getElementById("setSnapchat").value = config.snapchat;
       document.getElementById("setHeaderImage").value = config.headerImage || DEFAULT_HEADER_IMAGE;
-      document.getElementById("setHeaderStretchX").value = config.headerStretchX ?? 112;
-      document.getElementById("setHeaderStretchY").value = config.headerStretchY ?? 122;
+      document.getElementById("setHeaderStretchX").value = config.headerStretchX ?? 118;
+      document.getElementById("setHeaderStretchY").value = config.headerStretchY ?? 128;
       document.getElementById("setPricingMode").value = config.pricingMode || "market";
       document.getElementById("setPriceHarfiMedium").value = config.priceHarfiMedium;
       document.getElementById("setPriceRamMediumFridge").value = config.priceRamMediumFridge;
@@ -1064,8 +1056,8 @@
         whatsapp,
         snapchat,
         headerImage: document.getElementById("setHeaderImage").value.trim() || DEFAULT_HEADER_IMAGE,
-        headerStretchX: Math.min(160, Math.max(100, Number(document.getElementById("setHeaderStretchX").value) || 112)),
-        headerStretchY: Math.min(180, Math.max(100, Number(document.getElementById("setHeaderStretchY").value) || 122)),
+        headerStretchX: Math.min(160, Math.max(100, Number(document.getElementById("setHeaderStretchX").value) || 118)),
+        headerStretchY: Math.min(180, Math.max(100, Number(document.getElementById("setHeaderStretchY").value) || 128)),
         pricingMode: document.getElementById("setPricingMode").value,
         priceHarfiMedium: document.getElementById("setPriceHarfiMedium").value.trim() || "حسب سعر اليوم",
         priceRamMediumFridge: document.getElementById("setPriceRamMediumFridge").value.trim() || "حسب سعر اليوم",
